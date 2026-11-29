@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Guide - Location</title>
+    <link rel="stylesheet" href="location.css">
+</head>
+
+<body>
+
+    <div class="location-page">
+
+        <div class="logo">
+            <span>♧</span>
+            Green Guide
+        </div>
+
+        <div class="content">
+
+            <h1 data-i18n="choosePreference">
+                Choose Your Preference
+            </h1>
+
+            <div class="options">
+
+                <!-- Manual Entry -->
+                <div class="location-card"
+                     onclick="window.location.href='manual.html'">
+
+                    <div class="icon manual-icon">🌱</div>
+
+                    <h2 data-i18n="manualEntry">
+                        Manual Entry
+                    </h2>
+                </div>
+
+                <!-- Automatic GPS -->
+                <div class="location-card"
+                     onclick="window.location.href='automatic.html'">
+
+                    <div class="icon">🌍</div>
+
+                    <h2 data-i18n="automaticGPS">
+                        Automatic GPS
+                    </h2>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Common language file -->
+    <script src="language.js"></script>
+
+</body>
+</html>

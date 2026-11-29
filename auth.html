@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Green Guide | Welcome</title>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- ================================= -->
+    <!-- LEFT WELCOME SECTION -->
+    <!-- ================================= -->
+
+    <div class="welcome-section">
+
+        <!-- Brand -->
+        <div class="brand">
+
+            <span class="brand-icon">🌿</span>
+
+            <h1>Green Guide</h1>
+
+        </div>
+
+
+        <!-- Tagline -->
+        <p class="tagline" data-i18n="tagline">
+            Grow Smarter, Harvest Better.
+        </p>
+
+
+        <!-- Welcome Content -->
+        <div class="welcome-content">
+
+            <span class="sun">☀️</span>
+
+            <h2 data-i18n="smartFarming">
+                Smart Farming,<br>
+                Better Future.
+            </h2>
+
+            <p data-i18n="welcomeDescription">
+                Discover the right crops for your land.
+                Make smarter farming decisions with Green Guide.
+            </p>
+
+        </div>
+
+
+        <!-- Farm Decorations -->
+        <div class="farm-decoration">
+
+            🌱 &nbsp; 🌾 &nbsp; 🌿 &nbsp; 🌻
+
+        </div>
+
+
+        <!-- Bottom Text -->
+        <p class="bottom-text" data-i18n="greenTomorrow">
+
+            Growing a greener tomorrow.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- RIGHT LOGIN / REGISTER SECTION -->
+    <!-- ================================= -->
+
+    <div class="form-section">
+
+        <div class="form-card">
+
+
+            <!-- Mobile Logo -->
+            <div class="mobile-logo" data-i18n="brandName">
+
+                🌿 Green Guide
+
+            </div>
+
+
+
+            <!-- Dynamic Heading -->
+            <h2 id="formTitle" data-i18n="welcomeBack">
+
+                Welcome Back!
+
+            </h2>
+
+
+            <!-- Dynamic Subtitle -->
+            <p id="formSubtitle" data-i18n="loginSubtitle">
+
+                Login to continue your farming journey.
+
+            </p>
+
+
+
+            <!-- ================================= -->
+            <!-- LOGIN / REGISTER TABS -->
+            <!-- ================================= -->
+
+            <div class="tabs">
+
+                <button
+                    type="button"
+                    class="tab active"
+                    id="loginTab"
+                    onclick="showLogin()"
+                    data-i18n="login">
+
+                    Login
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="tab"
+                    id="registerTab"
+                    onclick="showRegister()"
+                    data-i18n="createAccount">
+
+                    Create Account
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- LOGIN FORM -->
+            <!-- ================================= -->
+
+            <form id="loginForm">
+
+
+                <!-- Mobile Number -->
+                <label data-i18n="mobileNumber">
+
+                    Mobile Number
+
+                </label>
+
+
+                <div class="phone-box">
+
+                    <span>🇮🇳 +91</span>
+
+                    <input
+                        type="tel"
+                        id="loginPhone"
+                        data-i18n-placeholder="mobilePlaceholder"
+                        placeholder="10-digit number"
+                        maxlength="10"
+                        required>
+
+                </div>
+
+
+                <small id="loginPhoneError"></small>
+
+
+
+                <!-- Password -->
+                <label data-i18n="password">
+
+                    Password
+
+                </label>
+
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        data-i18n-placeholder="passwordPlaceholder"
+                        placeholder="Enter your password"
+                        required>
+
+
+                    <span
+                        onclick="togglePassword('loginPassword', this)"
+                        data-i18n="show">
+
+                        Show
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- Login Button -->
+                <button
+                    class="submit-btn"
+                    type="submit"
+                    data-i18n="loginArrow">
+
+                    Login →
+
+                </button>
+
+
+
+                <!-- Switch to Register -->
+                <p class="switch-text">
+
+                    <span data-i18n="newToGreenGuide">
+
+                        New to Green Guide?
+
+                    </span>
+
+
+                    <a
+                        href="#"
+                        onclick="showRegister(); return false;"
+                        data-i18n="createAccountLink">
+
+                        Create an account
+
+                    </a>
+
+                </p>
+
+
+            </form>
+
+
+
+            <!-- ================================= -->
+            <!-- REGISTRATION FORM -->
+            <!-- ================================= -->
+
+            <form id="registerForm" class="hidden">
+
+
+                <!-- Full Name -->
+                <label data-i18n="fullName">
+
+                    Full Name
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="fullName"
+                    data-i18n-placeholder="namePlaceholder"
+                    placeholder="Enter your full name"
+                    required>
+
+
+
+                <!-- Mobile Number -->
+                <label data-i18n="mobileNumber">
+
+                    Mobile Number
+
+                </label>
+
+
+                <div class="phone-box">
+
+                    <span>🇮🇳 +91</span>
+
+                    <input
+                        type="tel"
+                        id="registerPhone"
+                        data-i18n-placeholder="mobilePlaceholder"
+                        placeholder="10-digit number"
+                        maxlength="10"
+                        required>
+
+                </div>
+
+
+                <small id="registerPhoneError"></small>
+
+
+
+                <!-- Create Password -->
+                <label data-i18n="createPassword">
+
+                    Create Password
+
+                </label>
+
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        data-i18n-placeholder="createPasswordPlaceholder"
+                        placeholder="Create password"
+                        required>
+
+
+                    <span
+                        onclick="togglePassword('registerPassword', this)"
+                        data-i18n="show">
+
+                        Show
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- Confirm Password -->
+                <label data-i18n="confirmPassword">
+
+                    Confirm Password
+
+                </label>
+
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        data-i18n-placeholder="confirmPasswordPlaceholder"
+                        placeholder="Confirm password"
+                        required>
+
+
+                    <span
+                        onclick="togglePassword('confirmPassword', this)"
+                        data-i18n="show">
+
+                        Show
+
+                    </span>
+
+                </div>
+
+
+                <small id="registerPasswordError"></small>
+
+
+
+                <!-- Create Account Button -->
+                <button
+                    class="submit-btn"
+                    type="submit"
+                    data-i18n="createAccountArrow">
+
+                    Create Account →
+
+                </button>
+
+
+
+                <!-- Switch to Login -->
+                <p class="switch-text">
+
+                    <span data-i18n="alreadyAccount">
+
+                        Already have an account?
+
+                    </span>
+
+
+                    <a
+                        href="#"
+                        onclick="showLogin(); return false;"
+                        data-i18n="login">
+
+                        Login
+
+                    </a>
+
+                </p>
+
+
+            </form>
+
+
+
+            <!-- ================================= -->
+            <!-- FOOTER -->
+            <!-- ================================= -->
+
+            <div class="footer" data-i18n="smartFarmingStarts">
+
+                Smart Farming Starts Here 🌱
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT FILES -->
+<!-- ================================= -->
+
+<script src="language.js"></script>
+
+<script src="auth.js"></script>
+
+
+</body>
+</html>

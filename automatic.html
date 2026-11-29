@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Guide - Automatic GPS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf7df, #f7fff1, #dff0d2);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(90deg, #07552b, #087333);
+    color: white;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b7e66b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 16px;
+}
+
+.heading {
+    text-align: center;
+    margin: 28px 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.heading h1 {
+    color: #07552b;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #52645a;
+}
+
+.form-container {
+    width: 82%;
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    padding: 30px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(24,85,38,0.16);
+    position: relative;
+    z-index: 1;
+}
+
+.form-title {
+    text-align: center;
+    margin-top: -47px;
+    margin-bottom: 25px;
+}
+
+.form-title span {
+    display: inline-block;
+    background: #087333;
+    color: white;
+    padding: 12px 55px;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.section-title {
+    background: #eaf5df;
+    color: #15572f;
+    padding: 12px 18px;
+    border-radius: 30px;
+    margin: 22px 0 15px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.gps-box {
+    background: #f0f8eb;
+    border: 1px solid #c9dfbd;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.gps-box h2 {
+    color: #07552b;
+    font-size: 22px;
+}
+
+.gps-box p {
+    color: #52645a;
+    margin-top: 8px;
+}
+
+.gps-btn {
+    background: linear-gradient(90deg, #087333, #168c3b);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.gps-btn:hover {
+    background: #07552b;
+    transform: translateY(-2px);
+}
+
+.gps-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.gps-status {
+    margin-top: 15px;
+    color: #15572f;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.location-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    text-align: left;
+}
+
+.location-item {
+    background: white;
+    padding: 12px;
+    border-radius: 9px;
+    color: #26352c;
+    overflow-wrap: anywhere;
+}
+
+.location-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #15572f;
+}
+
+.location-item span {
+    font-size: 14px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 28px;
+    padding: 0 12px;
+}
+
+.three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding: 0 12px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    color: #26352c;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c5cec6;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #eaf4e4;
+    outline: none;
+}
+
+input[readonly] {
+    cursor: not-allowed;
+}
+
+.parameter-status {
+    color: #718076;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #087333, #168c3b);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #07552b;
+    transform: translateY(-2px);
+}
+
+.grass {
+    position: fixed;
+    bottom: 0;
+    width: 190px;
+    height: 240px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.grass-left {
+    left: 0;
+}
+
+.grass-right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.grass span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 22px;
+    background: linear-gradient(to top, #236b24, #69b83b, #a5d94e);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform-origin: bottom center;
+    animation: grassSway 3s ease-in-out infinite alternate;
+}
+
+.grass span:nth-child(1) { height: 130px; animation-delay: -1s; }
+.grass span:nth-child(2) { height: 180px; animation-delay: -2s; }
+.grass span:nth-child(3) { height: 210px; animation-delay: -0.5s; }
+.grass span:nth-child(4) { height: 160px; animation-delay: -1.5s; }
+.grass span:nth-child(5) { height: 190px; animation-delay: -2.5s; }
+.grass span:nth-child(6) { height: 150px; animation-delay: -0.8s; }
+.grass span:nth-child(7) { height: 180px; animation-delay: -1.8s; }
+.grass span:nth-child(8) { height: 120px; animation-delay: -0.3s; }
+
+@keyframes grassSway {
+    0% { transform: rotate(-12deg); }
+    100% { transform: rotate(12deg); }
+}
+
+.results-container {
+    display: none;
+    width: 82%;
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 30px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(24,85,38,0.16);
+    position: relative;
+    z-index: 1;
+    scroll-margin-top: 20px;
+}
+
+.results-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.results-heading h2 {
+    color: #07552b;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.results-heading p {
+    color: #647568;
+}
+
+.crop-results {
+    display: grid;
+    gap: 15px;
+}
+
+.crop-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #dce8dc;
+    border-radius: 14px;
+    background: #fbfef9;
+    transition: 0.3s;
+}
+
+.crop-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(24,85,38,0.10);
+}
+
+.crop-card:first-child {
+    border: 2px solid #168c3b;
+    background: #f0f9ed;
+}
+
+.crop-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #168c3b;
+    min-width: 45px;
+}
+
+.crop-info h3 {
+    color: #07552b;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.crop-info p {
+    color: #718076;
+    font-size: 14px;
+}
+
+.crop-tag {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e0f2d9;
+    color: #16602f;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.result-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.result-buttons button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.edit-btn {
+    background: #eaf5df;
+    color: #07552b;
+}
+
+.again-btn {
+    background: #087333;
+    color: white;
+}
+
+@media(max-width: 768px) {
+    .form-container,
+    .results-container {
+        width: 94%;
+        padding: 22px 15px;
+    }
+
+    .input-grid,
+    .three-columns,
+    .location-details {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .grass {
+        width: 85px;
+        opacity: 0.55;
+    }
+
+    .result-buttons {
+        flex-direction: column;
+    }
+
+    .crop-card {
+        padding: 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .grass span {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grass grass-left">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="grass grass-right">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<header>
+    <div class="logo">Green <span>Guide</span></div>
+    <nav>
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="login.html" data-i18n="logout">Logout</a>
+    </nav>
+</header>
+
+<div class="heading">
+    <h1 data-i18n="autoHeading">Soil &amp; Farming Details</h1>
+    <p data-i18n="autoSubtitle">
+        Automatically retrieve your farm information using GPS.
+    </p>
+</div>
+
+<div class="form-container">
+
+    <div class="form-title">
+        <span data-i18n="automaticGPS">Automatic GPS</span>
+    </div>
+
+    <div class="gps-box">
+        <h2 data-i18n="detectFarmLocation">Detect Your Farm Location</h2>
+
+        <p data-i18n="allowLocation">
+            Allow location access to identify your farm location.
+        </p>
+
+        <button type="button" class="gps-btn"
+                id="detectBtn" onclick="detectLocation()"
+                data-i18n="detectMyLocation">
+            Detect My Location
+        </button>
+
+        <div class="gps-status" id="gpsStatus"
+             data-i18n="waitingLocation">
+            Waiting for location detection...
+        </div>
+
+        <div class="location-details">
+
+            <div class="location-item">
+                <strong data-i18n="latitude">Latitude</strong>
+                <span id="latitude" data-i18n="notDetected">Not detected</span>
+            </div>
+
+            <div class="location-item">
+                <strong data-i18n="longitude">Longitude</strong>
+                <span id="longitude" data-i18n="notDetected">Not detected</span>
+            </div>
+
+            <div class="location-item">
+                <strong data-i18n="detectedDistrict">Detected District</strong>
+                <span id="detectedDistrict" data-i18n="notDetected">Not detected</span>
+            </div>
+
+            <div class="location-item">
+                <strong data-i18n="detectedRegion">Detected Region</strong>
+                <span id="detectedRegion" data-i18n="notDetected">Not detected</span>
+            </div>
+
+        </div>
+    </div>
+
+    <form id="farmForm">
+
+        <div class="section-title" data-i18n="soilNutrients">
+            Soil Nutrients
+        </div>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="n" data-i18n="nitrogen">Nitrogen (N)</label>
+                <input type="number" id="n" name="n"
+                data-i18n-placeholder="waitingSoilData"
+                placeholder="Waiting for soil data" readonly required>
+                <small class="parameter-status" data-i18n="requiresSoilSource">
+                    Requires soil data source
+                </small>
+            </div>
+
+            <div class="input-group">
+                <label for="p" data-i18n="phosphorus">Phosphorus (P)</label>
+                <input type="number" id="p" name="p"
+                data-i18n-placeholder="waitingSoilData"
+                placeholder="Waiting for soil data" readonly required>
+                <small class="parameter-status" data-i18n="requiresSoilSource">
+                    Requires soil data source
+                </small>
+            </div>
+
+            <div class="input-group">
+                <label for="k" data-i18n="potassium">Potassium (K)</label>
+                <input type="number" id="k" name="k"
+                data-i18n-placeholder="waitingSoilData"
+                placeholder="Waiting for soil data" readonly required>
+                <small class="parameter-status" data-i18n="requiresSoilSource">
+                    Requires soil data source
+                </small>
+            </div>
+
+            <div class="input-group">
+                <label for="ph" data-i18n="soilPH">Soil pH</label>
+                <input type="number" id="ph" name="ph"
+                data-i18n-placeholder="waitingSoilData"
+                placeholder="Waiting for soil data" readonly required>
+                <small class="parameter-status" data-i18n="requiresSoilSource">
+                    Requires soil data source
+                </small>
+            </div>
+
+        </div>
+
+        <div class="section-title" data-i18n="environmentalDetails">
+            Environmental Details
+        </div>
+
+        <div class="three-columns">
+
+            <div class="input-group">
+                <label for="temperature" data-i18n="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" name="temperature"
+                data-i18n-placeholder="waitingWeatherData"
+                placeholder="Waiting for weather data" readonly required>
+            </div>
+
+            <div class="input-group">
+                <label for="humidity" data-i18n="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" name="humidity"
+                data-i18n-placeholder="waitingWeatherData"
+                placeholder="Waiting for weather data" readonly required>
+            </div>
+
+            <div class="input-group">
+                <label for="rainfall" data-i18n="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" name="rainfall"
+                data-i18n-placeholder="waitingWeatherData"
+                placeholder="Waiting for weather data" readonly required>
+            </div>
+
+        </div>
+
+        <div class="section-title" data-i18n="farmDetails">
+            Farm Details
+        </div>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="soil_type" data-i18n="soilType">Soil Type</label>
+                <input type="text" id="soil_type" name="soil_type"
+                data-i18n-placeholder="waitingSoilData"
+                placeholder="Waiting for soil data" readonly required>
+            </div>
+
+            <div class="input-group">
+                <label for="season" data-i18n="season">Season</label>
+                <input type="text" id="season" name="season"
+                data-i18n-placeholder="automaticallyDetected"
+                placeholder="Automatically detected" readonly required>
+            </div>
+
+            <div class="input-group">
+                <label for="district" data-i18n="district">District</label>
+                <input type="text" id="district" name="district"
+                data-i18n-placeholder="waitingGPS"
+                placeholder="Waiting for GPS" readonly required>
+            </div>
+
+            <div class="input-group">
+                <label for="region" data-i18n="region">Region</label>
+                <input type="text" id="region" name="region"
+                data-i18n-placeholder="waitingGPS"
+                placeholder="Waiting for GPS" readonly required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn"
+                data-i18n="getRecommendations">
+            Get Crop Recommendations →
+        </button>
+
+    </form>
+</div>
+
+<div class="results-container" id="resultsSection">
+
+    <div class="results-heading">
+        <h2 data-i18n="topThreeCrops">Top 3 Recommended Crops</h2>
+        <p data-i18n="resultsDescription">
+            Based on your soil and farming details
+        </p>
+    </div>
+
+    <div class="crop-results" id="cropResults"></div>
+
+    <div class="result-buttons">
+
+        <button class="edit-btn" type="button"
+                onclick="editDetails()" data-i18n="editDetails">
+            ← Back to Details
+        </button>
+
+        <button class="again-btn" type="button"
+                onclick="getRecommendations()"
+                data-i18n="anotherRecommendation">
+            Get Another Recommendation
+        </button>
+
+    </div>
+
+</div>
+
+<script src="language.js"></script>
+
+<script>
+
+// Translation helper
+function translate(key) {
+    return typeof t === "function" ? t(key) : key;
+}
+
+// DISTRICT AND REGION MAPPING
+
+const districtRegions = {
+    "Bagalkote": "North Karnataka",
+    "Ballari": "North Karnataka",
+    "Belagavi": "North Karnataka",
+    "Bengaluru Rural": "South Karnataka",
+    "Bengaluru Urban": "South Karnataka",
+    "Bidar": "North Karnataka",
+    "Chamarajanagara": "South Karnataka",
+    "Chikkaballapura": "South Karnataka",
+    "Chikkamagaluru": "Malnad",
+    "Chitradurga": "South Karnataka",
+    "Dakshina Kannada": "Coastal Karnataka",
+    "Davanagere": "North Karnataka",
+    "Dharwad": "North Karnataka",
+    "Gadag": "North Karnataka",
+    "Hassan": "Malnad",
+    "Haveri": "North Karnataka",
+    "Kalaburagi": "North Karnataka",
+    "Kodagu": "Malnad",
+    "Kolar": "South Karnataka",
+    "Koppala": "North Karnataka",
+    "Mandya": "South Karnataka",
+    "Mysuru": "South Karnataka",
+    "Raichur": "North Karnataka",
+    "Ramanagara": "South Karnataka",
+    "Shivamogga": "Malnad",
+    "Tumakuru": "South Karnataka",
+    "Udupi": "Coastal Karnataka",
+    "Uttara Kannada": "Coastal Karnataka",
+    "Vijayanagara": "North Karnataka",
+    "Vijayapura": "North Karnataka",
+    "Yadgir": "North Karnataka"
+};
+
+const districtKannada = {
+    "Bagalkote": "ಬಾಗಲಕೋಟೆ",
+    "Ballari": "ಬಳ್ಳಾರಿ",
+    "Belagavi": "ಬೆಳಗಾವಿ",
+    "Bengaluru Rural": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+    "Bengaluru Urban": "ಬೆಂಗಳೂರು ನಗರ",
+    "Bidar": "ಬೀದರ್",
+    "Chamarajanagara": "ಚಾಮರಾಜನಗರ",
+    "Chikkaballapura": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+    "Chikkamagaluru": "ಚಿಕ್ಕಮಗಳೂರು",
+    "Chitradurga": "ಚಿತ್ರದುರ್ಗ",
+    "Dakshina Kannada": "ದಕ್ಷಿಣ ಕನ್ನಡ",
+    "Davanagere": "ದಾವಣಗೆರೆ",
+    "Dharwad": "ಧಾರವಾಡ",
+    "Gadag": "ಗದಗ",
+    "Hassan": "ಹಾಸನ",
+    "Haveri": "ಹಾವೇರಿ",
+    "Kalaburagi": "ಕಲಬುರಗಿ",
+    "Kodagu": "ಕೊಡಗು",
+    "Kolar": "ಕೋಲಾರ",
+    "Koppala": "ಕೊಪ್ಪಳ",
+    "Mandya": "ಮಂಡ್ಯ",
+    "Mysuru": "ಮೈಸೂರು",
+    "Raichur": "ರಾಯಚೂರು",
+    "Ramanagara": "ರಾಮನಗರ",
+    "Shivamogga": "ಶಿವಮೊಗ್ಗ",
+    "Tumakuru": "ತುಮಕೂರು",
+    "Udupi": "ಉಡುಪಿ",
+    "Uttara Kannada": "ಉತ್ತರ ಕನ್ನಡ",
+    "Vijayanagara": "ವಿಜಯನಗರ",
+    "Vijayapura": "ವಿಜಯಪುರ",
+    "Yadgir": "ಯಾದಗಿರಿ"
+};
+
+const regionKannada = {
+    "North Karnataka": "ಉತ್ತರ ಕರ್ನಾಟಕ",
+    "South Karnataka": "ದಕ್ಷಿಣ ಕರ್ನಾಟಕ",
+    "Malnad": "ಮಲೆನಾಡು",
+    "Coastal Karnataka": "ಕರಾವಳಿ ಕರ್ನಾಟಕ"
+};
+
+function getCurrentSeason() {
+    const month = new Date().getMonth() + 1;
+
+    if (month >= 6 && month <= 10) return "Kharif";
+    if (month === 4 || month === 5) return "Zaid";
+
+    return "Rabi";
+}
+
+const seasonKannada = {
+    "Kharif": "ಮುಂಗಾರು",
+    "Rabi": "ಹಿಂಗಾರು",
+    "Zaid": "ಬೇಸಿಗೆ"
+};
+
+// Translate detected district, region and season for display.
+// Keep the original English values for the future ML model.
+function updateDetectedTranslations() {
+    const lang = getLanguage();
+
+    const district = document.getElementById("district").value;
+    const region = document.getElementById("region").value;
+    const season = document.getElementById("season").value;
+
+    document.getElementById("district").value =
+        lang === "kn" ? (districtKannada[district] || district) : district;
+
+    document.getElementById("region").value =
+        lang === "kn" ? (regionKannada[region] || region) : region;
+
+    document.getElementById("season").value =
+        lang === "kn" ? (seasonKannada[season] || season) : season;
+
+    document.getElementById("detectedDistrict").textContent =
+        district ? (lang === "kn" ? districtKannada[district] : district) : translate("notDetected");
+
+    document.getElementById("detectedRegion").textContent =
+        region ? (lang === "kn" ? regionKannada[region] : region) : translate("notDetected");
+}
+
+// GPS DETECTION
+
+async function detectLocation() {
+    const status = document.getElementById("gpsStatus");
+    const button = document.getElementById("detectBtn");
+
+    if (!navigator.geolocation) {
+        status.textContent = translate("gpsNotSupported");
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = translate("detectingLocation");
+
+    navigator.geolocation.getCurrentPosition(
+
+        async function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            document.getElementById("latitude").textContent = lat.toFixed(6);
+            document.getElementById("longitude").textContent = lon.toFixed(6);
+
+            try {
+                const response = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("lookup");
+                }
+
+                const data = await response.json();
+                const address = data.address || {};
+
+                const district =
+                    address.state_district ||
+                    address.county ||
+                    "";
+
+                const state = address.state || "";
+
+                if (!state.toLowerCase().includes("karnataka")) {
+                    throw new Error("outside");
+                }
+
+                const matchedDistrict = Object.keys(districtRegions)
+                    .find(d => d.toLowerCase() === district.toLowerCase());
+
+                if (!matchedDistrict) {
+                    throw new Error("district");
+                }
+
+                const region = districtRegions[matchedDistrict];
+                const season = getCurrentSeason();
+
+                document.getElementById("district").value = matchedDistrict;
+                document.getElementById("region").value = region;
+                document.getElementById("season").value = season;
+
+                updateDetectedTranslations();
+
+                status.textContent = translate("locationSuccess");
+
+            } catch (error) {
+                const errorKeys = {
+                    lookup: "locationLookupFailed",
+                    outside: "outsideKarnataka",
+                    district: "districtNotFound"
+                };
+
+                status.textContent = translate(errorKeys[error.message] || "somethingWentWrong");
+
+            } finally {
+                button.disabled = false;
+            }
+        },
+
+        function(error) {
+            const messages = {
+                1: "permissionDenied",
+                2: "unableLocation",
+                3: "locationTimeout"
+            };
+
+            status.textContent = translate(messages[error.code] || "somethingWentWrong");
+            button.disabled = false;
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+
+// FORM SUBMISSION
+
+document.getElementById("farmForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+
+        const requiredFields = [
+            "n", "p", "k", "ph",
+            "temperature", "humidity", "rainfall",
+            "soil_type", "season", "district", "region"
+        ];
+
+        const missing = requiredFields.filter(id =>
+            document.getElementById(id).value === ""
+        );
+
+        if (missing.length > 0) {
+            alert(translate("parametersUnavailable"));
+            return;
+        }
+
+        getRecommendations();
+    }
+);
+
+// SAMPLE RESULTS FOR FRONTEND TESTING
+
+function getRecommendations() {
+    const topCrops = [
+        {
+            name: "Rice",
+            descriptionKey: "highestRecommended",
+            tagKey: "bestMatch"
+        },
+        {
+            name: "Maize",
+            descriptionKey: "secondRecommended",
+            tagKey: "alternative"
+        },
+        {
+            name: "Groundnut",
+            descriptionKey: "thirdRecommended",
+            tagKey: "alternative"
+        }
+    ];
+
+    const cropResults = document.getElementById("cropResults");
+    cropResults.innerHTML = "";
+
+    topCrops.forEach(function(crop, index) {
+        const card = document.createElement("div");
+        card.className = "crop-card";
+
+        card.innerHTML = `
+            <div class="crop-number">0${index + 1}</div>
+            <div class="crop-info">
+                <h3>${crop.name}</h3>
+                <p>${translate(crop.descriptionKey)}</p>
+                <span class="crop-tag">${translate(crop.tagKey)}</span>
+            </div>
+        `;
+
+        cropResults.appendChild(card);
+    });
+
+    document.getElementById("resultsSection").style.display = "block";
+
+    document.getElementById("resultsSection").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function editDetails() {
+    document.getElementById("resultsSection").style.display = "none";
+
+    document.querySelector(".form-container").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// Apply the selected language after the shared language.js loads.
+document.addEventListener("DOMContentLoaded", function() {
+    applyLanguage();
+    updateDetectedTranslations();
+});
+
+</script>
+
+</body>
+</html>

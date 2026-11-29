@@ -1,0 +1,339 @@
+/* =================================
+   GREEN GUIDE - HOME PAGE
+================================= */
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f7faef;
+    color: #183d2b;
+}
+
+
+/* =================================
+   HEADER SECTION
+================================= */
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 700;
+    color: #145b36;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #131313;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    min-height: 440px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 60px 8%;
+
+    background-image:
+        
+        url("./images/images.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 49px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #0c3118;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #0c3118;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #121d01;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+
+/* =================================
+   GET STARTED BUTTON
+================================= */
+
+.main-btn {
+    display: inline-block;
+
+    text-decoration: none;
+
+    background: #0c452b;
+    color: #e8ebe7;
+
+    padding: 15px 35px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 5px 15px rgba(20, 100, 59, 0.2);
+}
+
+.main-btn:hover {
+    background: #298b4c;
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(20, 100, 59, 0.3);
+}
+
+
+/* =================================
+   FEATURES SECTION
+================================= */
+
+.features {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    padding: 55px 6%;
+}
+
+.feature-card {
+    background: #f7f8f5;
+
+    padding: 30px 24px;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    box-shadow: 0 5px 20px rgba(24, 61, 43, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 12px 25px rgba(24, 61, 43, 0.13);
+}
+
+.feature-icon {
+    font-size: 42px;
+
+    background: #f7f8f5;
+
+    padding: 16px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.feature-card h2 {
+    font-size: 19px;
+
+    color: #145b36;
+
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    color: #0a0404;
+}
+
+
+/* =================================
+   WHY CHOOSE US SECTION
+================================= */
+
+.why-us {
+    text-align: center;
+
+    padding: 45px 6% 65px;
+}
+
+.why-us h2 {
+    font-size: 29px;
+
+    color: #145b36;
+
+    margin-bottom: 40px;
+}
+
+.benefits {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.benefit {
+    padding: 20px 15px;
+
+    border-right: 1px solid #0f0404;
+}
+
+.benefit:last-child {
+    border-right: none;
+}
+
+.benefit span {
+    font-size: 35px;
+}
+
+.benefit h3 {
+    font-size: 16px;
+
+    color: #145b36;
+
+    margin: 12px 0;
+}
+
+.benefit p {
+    font-size: 13px;
+
+    color: #718274;
+}
+
+
+/* =================================
+   FOOTER SECTION
+================================= */
+
+footer {
+    background: #145b36;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 25px;
+
+    font-size: 13px;
+
+    line-height: 2;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+}
+
+
+/* Mobile Phones */
+
+@media (max-width: 550px) {
+
+    header {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 40px 6%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .features {
+        padding: 30px 5%;
+    }
+
+    .feature-card {
+        padding: 22px 16px;
+    }
+
+    .feature-icon {
+        font-size: 30px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit {
+        border-right: none;
+        border-bottom: 1px solid #c8d8c4;
+    }
+
+}

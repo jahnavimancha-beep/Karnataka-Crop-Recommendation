@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Language | Green Guide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f7f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .logo {
+            position: absolute;
+            top: 35px;
+            left: 55px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #245B36;
+        }
+
+        .logo span {
+            color: #8BAF52;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .leaf {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #245B36;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #777F70;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .language-card {
+            background: white;
+            border: 1px solid #E1E8D9;
+            border-radius: 16px;
+            padding: 23px 28px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 18px rgba(40, 80, 45, 0.05);
+            text-align: left;
+        }
+
+        .language-card:hover {
+            background: #245B36;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(36, 91, 54, 0.18);
+        }
+
+        .language-card h2 {
+            color: #245B36;
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .language-card p {
+            color: #899083;
+            font-size: 14px;
+        }
+
+        .language-card:hover h2,
+        .language-card:hover p,
+        .language-card:hover .arrow {
+            color: white;
+        }
+
+        .arrow {
+            font-size: 25px;
+            color: #245B36;
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #929989;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                position: static;
+                margin-bottom: 65px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .language-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logo">🌱 Green <span>Guide</span></div>
+
+    <div class="container">
+
+        <div class="leaf">🌿</div>
+
+        <h1 data-i18n="chooseLanguage">Choose Your Language</h1>
+
+        <p class="subtitle" data-i18n="selectLanguageSubtitle">
+            Select your preferred language to continue
+        </p>
+
+        <div class="language-card" onclick="selectLanguage('en')">
+            <div>
+                <h2>English</h2>
+                <p data-i18n="continueEnglish">Continue in English</p>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="language-card" onclick="selectLanguage('kn')">
+            <div>
+                <h2>ಕನ್ನಡ</h2>
+                <p data-i18n="continueKannada">ಕನ್ನಡದಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ</p>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="footer">
+            🌱 <span data-i18n="languageFooter">Growing together for a better tomorrow</span>
+        </div>
+
+    </div>
+
+    <script src="language.js"></script>
+
+</body>
+</html>

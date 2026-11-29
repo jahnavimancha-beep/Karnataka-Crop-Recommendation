@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Guide | Crop Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f8ef;
+    color: #263b2b;
+}
+
+header {
+    background: linear-gradient(135deg, #176b35, #369653);
+    color: white;
+    padding: 22px 6%;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header p {
+    margin-top: 6px;
+    color: #e5f5e8;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.back-btn {
+    background: #e2f1e4;
+    color: #176b35;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.hero {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+.hero img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    background: #e3eee2;
+}
+
+.hero-content {
+    padding: 24px;
+}
+
+.hero-content h2 {
+    color: #176b35;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.hero-content p {
+    color: #607263;
+}
+
+.details-heading {
+    margin: 30px 0 16px;
+    color: #176b35;
+    font-size: 23px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.detail-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border-left: 4px solid #399653;
+}
+
+.detail-card h3 {
+    color: #176b35;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.detail-card p {
+    line-height: 1.7;
+    color: #4d5e50;
+    white-space: pre-line;
+}
+
+.message {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718071;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero img {
+        height: 230px;
+    }
+
+    .hero-content h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Green Guide</h1>
+    <p id="headerSubtitle">
+        Complete farming information for your selected crop
+    </p>
+</header>
+
+<main class="container">
+
+    <button class="back-btn" onclick="goBack()">
+        ← Back to Recommendations
+    </button>
+
+    <div id="cropContent">
+        <div class="message">Loading crop details...</div>
+    </div>
+
+</main>
+
+<footer>
+    Green Guide – Smart Crop Recommendation System
+</footer>
+
+<script src="language.js"></script>
+<script src="cropDetails_39_crops.js"></script>
+
+<script>
+(function() {
+
+    // =====================================
+    // LANGUAGE SETTINGS
+    // =====================================
+
+    const selectedLanguage =
+        (typeof getLanguage === "function" && getLanguage()) || "en";
+
+    const isKannada =
+        selectedLanguage.toLowerCase().startsWith("kn");
+
+    const cropPageTranslations = {
+
+        en: {
+            subtitle: "Complete farming information for your selected crop",
+            back: "← Back to Recommendations",
+            overview: "Crop Information",
+            unavailable: "Crop details are not available.",
+            noCrop: "No crop was selected. Please return to the recommendations page.",
+            notFound: "Details for this crop could not be found in the crop database.",
+            imageAlt: "Crop image",
+            footer: "Green Guide – Smart Crop Recommendation System",
+            databaseError: "Crop database could not be loaded. Please check your JavaScript file."
+        },
+
+        kn: {
+            subtitle: "ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳೆಯ ಸಂಪೂರ್ಣ ಕೃಷಿ ಮಾಹಿತಿ",
+            back: "← ಶಿಫಾರಸುಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
+            overview: "ಬೆಳೆ ಮಾಹಿತಿ",
+            unavailable: "ಬೆಳೆ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ.",
+            noCrop: "ಯಾವುದೇ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ. ಶಿಫಾರಸುಗಳ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ.",
+            notFound: "ಈ ಬೆಳೆಯ ವಿವರಗಳು ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಕಂಡುಬಂದಿಲ್ಲ.",
+            imageAlt: "ಬೆಳೆಯ ಚಿತ್ರ",
+            footer: "ಗ್ರೀನ್ ಗೈಡ್ – ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ",
+            databaseError: "ಬೆಳೆ ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. JavaScript ಫೈಲ್ ಪರಿಶೀಲಿಸಿ."
+        }
+
+    };
+
+    const pageText = cropPageTranslations[isKannada ? "kn" : "en"];
+
+    document.getElementById("headerSubtitle").textContent =
+        pageText.subtitle;
+
+    document.querySelector(".back-btn").textContent =
+        pageText.back;
+
+    document.querySelector("footer").textContent =
+        pageText.footer;
+
+
+    // =====================================
+    // BACK BUTTON
+    // =====================================
+
+    window.goBack = function() {
+
+        if (document.referrer &&
+            document.referrer !== window.location.href) {
+
+            history.back();
+
+        } else {
+
+            window.location.href = "manual.html";
+
+        }
+
+    };
+
+
+    // =====================================
+    // GET CROP NAME FROM URL
+    // =====================================
+
+    function getCropNameFromURL() {
+
+        const params = new URLSearchParams(window.location.search);
+
+        return params.get("crop") || "";
+
+    }
+
+
+    // =====================================
+    // FIND CROP IN DATABASE
+    // =====================================
+
+    function findCrop(name) {
+
+        const database = window.cropDetails;
+
+        if (!database || !name) {
+            return null;
+        }
+
+        if (database[name]) {
+            return database[name];
+        }
+
+        const wanted = name.trim().toLowerCase();
+
+        const matchedKey = Object.keys(database).find(
+            key => key.trim().toLowerCase() === wanted
+        );
+
+        return matchedKey ? database[matchedKey] : null;
+
+    }
+
+
+    // =====================================
+    // GET SECTION TITLE
+    // =====================================
+
+    function getSectionTitle(section, index) {
+
+        if (typeof section === "string") {
+            return "Information " + (index + 1);
+        }
+
+        if (section && typeof section === "object") {
+
+            return section.title ||
+                   section.heading ||
+                   section.name ||
+                   section.label ||
+                   section.key ||
+                   "Information " + (index + 1);
+
+        }
+
+        return "Information " + (index + 1);
+
+    }
+
+
+    // =====================================
+    // GET SECTION CONTENT
+    // =====================================
+
+    function getSectionContent(section) {
+
+        if (typeof section === "string" ||
+            typeof section === "number") {
+
+            return String(section);
+
+        }
+
+        if (Array.isArray(section)) {
+
+            return section
+                .map(item => getSectionContent(item))
+                .join("\n");
+
+        }
+
+        if (section && typeof section === "object") {
+
+            const possibleKeys = [
+                "content",
+                "description",
+                "details",
+                "value",
+                "text",
+                "information",
+                "answer",
+                "tip"
+            ];
+
+            for (const key of possibleKeys) {
+
+                if (section[key] !== undefined) {
+                    return getSectionContent(section[key]);
+                }
+
+            }
+
+            return Object.entries(section)
+                .filter(([key]) => ![
+                    "title", "heading", "name", "label", "key"
+                ].includes(key))
+                .map(([key, value]) => {
+                    return key + ": " + getSectionContent(value);
+                })
+                .join("\n");
+
+        }
+
+        return "";
+
+    }
+
+
+    // =====================================
+    // IMAGE FILE NAME - ALL 39 CROPS
+    // =====================================
+
+    function getCropImageName(cropName) {
+
+        const name = cropName
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]/g, "");
+
+        const aliases = {
+
+            "kidneybean": "kidneybeans",
+            "kidneybeans": "kidneybeans",
+
+            "mothbean": "mothbeans",
+            "mothbeans": "mothbeans",
+
+            "pigeonpea": "pigeonpeas",
+            "pigeonpeas": "pigeonpeas",
+
+            "greengram": "mungbean",
+            "moong": "mungbean",
+            "mungbean": "mungbean",
+
+            "blackgram": "blackgram",
+            "horsegram": "horsegram"
+
+        };
+
+        return aliases[name] || name;
+
+    }
+
+
+    // =====================================
+    // CREATE DETAIL CARD
+    // =====================================
+
+    function addDetailCard(parent, headingText, contentText) {
+
+        const card = document.createElement("article");
+        card.className = "detail-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = headingText;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = contentText;
+
+        card.appendChild(heading);
+        card.appendChild(paragraph);
+
+        parent.appendChild(card);
+
+    }
+
+
+    // =====================================
+    // DISPLAY CROP DETAILS
+    // =====================================
+
+    function renderCropDetails() {
+
+        const cropName = getCropNameFromURL();
+
+        const container = document.getElementById("cropContent");
+
+        if (!cropName) {
+
+            container.innerHTML = "";
+
+            const message = document.createElement("div");
+            message.className = "message";
+            message.textContent = pageText.noCrop;
+
+            container.appendChild(message);
+
+            return;
+
+        }
+
+        const crop = findCrop(cropName);
+
+        if (!crop) {
+
+            container.innerHTML = "";
+
+            const message = document.createElement("div");
+            message.className = "message";
+            message.textContent = pageText.notFound;
+
+            container.appendChild(message);
+
+            return;
+
+        }
+
+        const displayName = isKannada
+            ? (crop.kannadaName || cropName)
+            : cropName;
+
+        const sections = isKannada
+            ? (crop.kn || crop.en)
+            : (crop.en || crop.kn);
+
+        container.innerHTML = "";
+
+
+        // =================================
+        // CROP IMAGE AND TITLE
+        // =================================
+
+        const hero = document.createElement("section");
+        hero.className = "hero";
+
+        const image = document.createElement("img");
+
+        image.src =
+            "images/" + getCropImageName(cropName) + ".jpg";
+
+        image.alt = pageText.imageAlt + " - " + displayName;
+
+        image.onerror = function() {
+            this.style.display = "none";
+            console.error("Crop image not found:", this.src);
+        };
+
+        const heroContent = document.createElement("div");
+        heroContent.className = "hero-content";
+
+        const title = document.createElement("h2");
+        title.textContent = "🌾 " + displayName;
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent = pageText.overview;
+
+        heroContent.appendChild(title);
+        heroContent.appendChild(subtitle);
+
+        hero.appendChild(image);
+        hero.appendChild(heroContent);
+
+        container.appendChild(hero);
+
+
+        // =================================
+        // INFORMATION HEADING
+        // =================================
+
+        const heading = document.createElement("h2");
+
+        heading.className = "details-heading";
+        heading.textContent = pageText.overview;
+
+        container.appendChild(heading);
+
+
+        // =================================
+        // INFORMATION CARDS
+        // =================================
+
+        const grid = document.createElement("div");
+        grid.className = "details-grid";
+
+        let sectionCount = 0;
+
+        if (Array.isArray(sections)) {
+
+            sections.forEach(function(section, index) {
+
+                const sectionTitle =
+                    getSectionTitle(section, index);
+
+                const content =
+                    getSectionContent(section);
+
+                if (!content.trim()) return;
+
+                addDetailCard(grid, sectionTitle, content);
+
+                sectionCount++;
+
+            });
+
+        } else if (sections && typeof sections === "object") {
+
+            Object.entries(sections).forEach(function([key, value]) {
+
+                const content = getSectionContent(value);
+
+                if (!content.trim()) return;
+
+                const sectionTitle =
+                    (value && typeof value === "object")
+                        ? getSectionTitle(value, sectionCount)
+                        : key;
+
+                addDetailCard(grid, sectionTitle, content);
+
+                sectionCount++;
+
+            });
+
+        } else if (typeof sections === "string") {
+
+            addDetailCard(grid, pageText.overview, sections);
+
+            sectionCount++;
+
+        }
+
+        if (sectionCount === 0) {
+
+            const message = document.createElement("div");
+
+            message.className = "message";
+            message.textContent = pageText.unavailable;
+
+            container.appendChild(message);
+
+        } else {
+
+            container.appendChild(grid);
+
+        }
+
+    }
+
+
+    // =====================================
+    // START PAGE
+    // =====================================
+
+    try {
+
+        if (!window.cropDetails) {
+
+            throw new Error("Crop database not found.");
+
+        }
+
+        renderCropDetails();
+
+    } catch (error) {
+
+        console.error("Green Guide Error:", error);
+
+        const container = document.getElementById("cropContent");
+
+        container.innerHTML = "";
+
+        const message = document.createElement("div");
+
+        message.className = "message";
+        message.textContent = pageText.databaseError;
+
+        container.appendChild(message);
+
+    }
+
+})();
+</script>
+
+</body>
+</html>

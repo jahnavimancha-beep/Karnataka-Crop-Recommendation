@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Guide - Manual Entry</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf7df, #f7fff1, #dff0d2);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(90deg, #07552b, #087333);
+    color: white;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b7e66b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 16px;
+}
+
+.heading {
+    text-align: center;
+    margin: 28px 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.heading h1 {
+    color: #07552b;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #52645a;
+}
+
+.form-container {
+    width: 82%;
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    padding: 30px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(24,85,38,0.16);
+    position: relative;
+    z-index: 1;
+}
+
+.form-title {
+    text-align: center;
+    margin-top: -47px;
+    margin-bottom: 25px;
+}
+
+.form-title span {
+    display: inline-block;
+    background: #087333;
+    color: white;
+    padding: 12px 55px;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.section-title {
+    background: #eaf5df;
+    color: #15572f;
+    padding: 12px 18px;
+    border-radius: 30px;
+    margin: 22px 0 15px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 28px;
+    padding: 0 12px;
+}
+
+.three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding: 0 12px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    color: #26352c;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c5cec6;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #17833d;
+    box-shadow: 0 0 5px rgba(23,131,61,0.2);
+}
+
+input[readonly] {
+    background: #eaf4e4;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #087333, #168c3b);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #07552b;
+    transform: translateY(-2px);
+}
+
+/* GRASS ANIMATION */
+
+.grass {
+    position: fixed;
+    bottom: 0;
+    width: 190px;
+    height: 240px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.grass-left {
+    left: 0;
+}
+
+.grass-right {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.grass span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 22px;
+    background: linear-gradient(to top, #236b24, #69b83b, #a5d94e);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform-origin: bottom center;
+    animation: grassSway 3s ease-in-out infinite alternate;
+}
+
+.grass span:nth-child(1) { height:130px; animation-delay:-1s; }
+.grass span:nth-child(2) { height:180px; animation-delay:-2s; }
+.grass span:nth-child(3) { height:210px; animation-delay:-0.5s; }
+.grass span:nth-child(4) { height:160px; animation-delay:-1.5s; }
+.grass span:nth-child(5) { height:190px; animation-delay:-2.5s; }
+.grass span:nth-child(6) { height:150px; animation-delay:-0.8s; }
+.grass span:nth-child(7) { height:180px; animation-delay:-1.8s; }
+.grass span:nth-child(8) { height:120px; animation-delay:-0.3s; }
+
+@keyframes grassSway {
+    0% { transform: rotate(-12deg); }
+    100% { transform: rotate(12deg); }
+}
+
+/* RESULTS SECTION */
+
+.results-container {
+    display: none;
+    width: 82%;
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 30px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(24,85,38,0.16);
+    position: relative;
+    z-index: 1;
+    scroll-margin-top: 20px;
+}
+
+.results-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.results-heading h2 {
+    color: #07552b;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.results-heading p {
+    color: #647568;
+}
+
+.crop-results {
+    display: grid;
+    gap: 15px;
+}
+
+.crop-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #dce8dc;
+    border-radius: 14px;
+    background: #fbfef9;
+    transition: 0.3s;
+}
+
+.crop-card:hover {
+    box-shadow: 0 5px 15px rgba(24,85,38,0.10);
+}
+
+.crop-card:first-child {
+    border: 2px solid #168c3b;
+    background: #f0f9ed;
+}
+
+.crop-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #168c3b;
+    min-width: 45px;
+}
+
+.crop-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.crop-info h3 {
+    color: #07552b;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.crop-info p {
+    color: #718076;
+    font-size: 14px;
+}
+
+.crop-tag {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e0f2d9;
+    color: #16602f;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.view-details-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 9px 18px;
+    background: #087333;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.view-details-btn:hover {
+    background: #07552b;
+}
+
+/* RESULT BUTTONS */
+
+.result-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.result-buttons button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.edit-btn {
+    background: #eaf5df;
+    color: #07552b;
+}
+
+.again-btn {
+    background: #087333;
+    color: white;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:768px) {
+
+    .form-container, .results-container {
+        width: 94%;
+        padding: 22px 15px;
+    }
+
+    .input-grid, .three-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size:25px;
+    }
+
+    .logo {
+        font-size:22px;
+    }
+
+    nav a {
+        margin-left:8px;
+        font-size:13px;
+    }
+
+    .grass {
+        width:85px;
+        opacity:0.55;
+    }
+
+    .result-buttons {
+        flex-direction:column;
+    }
+
+    .crop-card {
+        padding:15px;
+        gap:12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .grass span {
+        animation:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grass grass-left">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="grass grass-right">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">🌱 Green <span>Guide</span></div>
+
+    <nav>
+        <a href="index.html" data-i18n="home">⌂ Home</a>
+        <a href="auth.html" data-i18n="logout">Logout</a>
+    </nav>
+</header>
+
+<!-- HEADING -->
+
+<div class="heading">
+    <h1 data-i18n="farmHeading">🌱 Soil & Farming Details</h1>
+    <p data-i18n="farmSubtitle">
+        Provide your farm information to discover suitable crops.
+    </p>
+</div>
+
+<!-- FORM -->
+
+<div class="form-container">
+
+    <div class="form-title">
+        <span data-i18n="manualEntry">🌿 Manual Entry</span>
+    </div>
+
+    <form id="farmForm">
+
+        <div class="section-title" data-i18n="soilNutrients">
+            🌾 Soil Nutrients
+        </div>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="n" data-i18n="nitrogen">Nitrogen (N)</label>
+                <input type="number" id="n" name="n"
+                data-i18n-placeholder="enterNitrogen"
+                placeholder="Enter nitrogen value"
+                min="0" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="p" data-i18n="phosphorus">Phosphorus (P)</label>
+                <input type="number" id="p" name="p"
+                data-i18n-placeholder="enterPhosphorus"
+                placeholder="Enter phosphorus value"
+                min="0" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="k" data-i18n="potassium">Potassium (K)</label>
+                <input type="number" id="k" name="k"
+                data-i18n-placeholder="enterPotassium"
+                placeholder="Enter potassium value"
+                min="0" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="ph" data-i18n="soilPH">Soil pH</label>
+                <input type="number" id="ph" name="ph"
+                data-i18n-placeholder="enterPH"
+                placeholder="Enter soil pH"
+                min="0" max="14" step="any" required>
+            </div>
+
+        </div>
+
+        <div class="section-title" data-i18n="environmentalDetails">
+            ☀️ Environmental Details
+        </div>
+
+        <div class="three-columns">
+
+            <div class="input-group">
+                <label for="temperature" data-i18n="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" name="temperature"
+                data-i18n-placeholder="enterTemperature"
+                placeholder="Enter temperature"
+                step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="humidity" data-i18n="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" name="humidity"
+                data-i18n-placeholder="enterHumidity"
+                placeholder="Enter humidity"
+                min="0" max="100" step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label for="rainfall" data-i18n="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" name="rainfall"
+                data-i18n-placeholder="enterRainfall"
+                placeholder="Enter rainfall"
+                min="0" step="any" required>
+            </div>
+
+        </div>
+
+        <div class="section-title" data-i18n="farmDetails">
+            🚜 Farm Details
+        </div>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="district" data-i18n="district">District</label>
+
+                <select id="district" name="district" required>
+                    <option value="" data-i18n="selectDistrict">Select District</option>
+                    <option value="Bagalkote">Bagalkote</option>
+                    <option value="Ballari">Ballari</option>
+                    <option value="Belagavi">Belagavi</option>
+                    <option value="Bengaluru Rural">Bengaluru Rural</option>
+                    <option value="Bengaluru Urban">Bengaluru Urban</option>
+                    <option value="Bidar">Bidar</option>
+                    <option value="Chamarajanagara">Chamarajanagara</option>
+                    <option value="Chikkaballapura">Chikkaballapura</option>
+                    <option value="Chikkamagaluru">Chikkamagaluru</option>
+                    <option value="Chitradurga">Chitradurga</option>
+                    <option value="Dakshina Kannada">Dakshina Kannada</option>
+                    <option value="Davanagere">Davanagere</option>
+                    <option value="Dharwad">Dharwad</option>
+                    <option value="Gadag">Gadag</option>
+                    <option value="Hassan">Hassan</option>
+                    <option value="Haveri">Haveri</option>
+                    <option value="Kalaburagi">Kalaburagi</option>
+                    <option value="Kodagu">Kodagu</option>
+                    <option value="Kolar">Kolar</option>
+                    <option value="Koppala">Koppala</option>
+                    <option value="Mandya">Mandya</option>
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Raichur">Raichur</option>
+                    <option value="Ramanagara">Ramanagara</option>
+                    <option value="Shivamogga">Shivamogga</option>
+                    <option value="Tumakuru">Tumakuru</option>
+                    <option value="Udupi">Udupi</option>
+                    <option value="Uttara Kannada">Uttara Kannada</option>
+                    <option value="Vijayanagara">Vijayanagara</option>
+                    <option value="Vijayapura">Vijayapura</option>
+                    <option value="Yadgir">Yadgir</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="region" data-i18n="region">Region</label>
+                <input type="text" id="region" name="region"
+                data-i18n-placeholder="automaticallyFilled"
+                placeholder="Automatically filled"
+                readonly required>
+            </div>
+
+            <div class="input-group">
+                <label for="soil_type" data-i18n="soilType">Soil Type</label>
+
+                <select id="soil_type" name="soil_type" required>
+                    <option value="" data-i18n="selectSoilType">Select Soil Type</option>
+                    <option value="Alluvial" data-option-key="alluvial" data-i18n="alluvial">Alluvial</option>
+                    <option value="Black" data-option-key="black" data-i18n="black">Black</option>
+                    <option value="Laterite" data-option-key="laterite" data-i18n="laterite">Laterite</option>
+                    <option value="Loamy" data-option-key="loamy" data-i18n="loamy">Loamy</option>
+                    <option value="Red" data-option-key="red" data-i18n="red">Red</option>
+                    <option value="Sandy" data-option-key="sandy" data-i18n="sandy">Sandy</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="season" data-i18n="season">Season</label>
+
+                <select id="season" name="season" required>
+                    <option value="" data-option-key="selectSeason" data-i18n="selectSeason">Select Season</option>
+                    <option value="Kharif" data-option-key="kharif" data-i18n="kharif">Kharif</option>
+                    <option value="Rabi" data-option-key="rabi" data-i18n="rabi">Rabi</option>
+                    <option value="Zaid" data-option-key="zaid" data-i18n="zaid">Zaid</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn" data-i18n="getRecommendations">
+            🌱 Get Crop Recommendations →
+        </button>
+
+    </form>
+</div>
+
+<!-- RESULTS -->
+
+<div class="results-container" id="resultsSection">
+
+    <div class="results-heading">
+        <h2 data-i18n="topThreeCrops">Top 3 Recommended Crops</h2>
+        <p data-i18n="resultsDescription">
+            Based on your soil and farming details
+        </p>
+    </div>
+
+    <div class="crop-results" id="cropResults"></div>
+
+    <div class="result-buttons">
+
+        <button class="edit-btn" type="button"
+        onclick="editDetails()" data-i18n="editDetails">
+            ← Edit Details
+        </button>
+
+        <button class="again-btn" type="button"
+        onclick="getRecommendations()" data-i18n="anotherRecommendation">
+            Get Another Recommendation
+        </button>
+
+    </div>
+</div>
+
+<!-- EXTERNAL JAVASCRIPT FILES -->
+
+<script src="language.js"></script>
+<script src="cropDetails_39_crops.js"></script>
+
+<script>
+
+// ==========================================
+// DISTRICT AND REGION MAPPING
+// ==========================================
+
+const districtRegions = {
+    "Bagalkote": "North Karnataka",
+    "Ballari": "North Karnataka",
+    "Belagavi": "North Karnataka",
+    "Bengaluru Rural": "South Karnataka",
+    "Bengaluru Urban": "South Karnataka",
+    "Bidar": "North Karnataka",
+    "Chamarajanagara": "South Karnataka",
+    "Chikkaballapura": "South Karnataka",
+    "Chikkamagaluru": "Malnad",
+    "Chitradurga": "South Karnataka",
+    "Dakshina Kannada": "Coastal Karnataka",
+    "Davanagere": "North Karnataka",
+    "Dharwad": "North Karnataka",
+    "Gadag": "North Karnataka",
+    "Hassan": "Malnad",
+    "Haveri": "North Karnataka",
+    "Kalaburagi": "North Karnataka",
+    "Kodagu": "Malnad",
+    "Kolar": "South Karnataka",
+    "Koppala": "North Karnataka",
+    "Mandya": "South Karnataka",
+    "Mysuru": "South Karnataka",
+    "Raichur": "North Karnataka",
+    "Ramanagara": "South Karnataka",
+    "Shivamogga": "Malnad",
+    "Tumakuru": "South Karnataka",
+    "Udupi": "Coastal Karnataka",
+    "Uttara Kannada": "Coastal Karnataka",
+    "Vijayanagara": "North Karnataka",
+    "Vijayapura": "North Karnataka",
+    "Yadgir": "North Karnataka"
+};
+
+// DISTRICT KANNADA TRANSLATIONS
+
+const districtKannada = {
+    "Bagalkote": "ಬಾಗಲಕೋಟೆ",
+    "Ballari": "ಬಳ್ಳಾರಿ",
+    "Belagavi": "ಬೆಳಗಾವಿ",
+    "Bengaluru Rural": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+    "Bengaluru Urban": "ಬೆಂಗಳೂರು ನಗರ",
+    "Bidar": "ಬೀದರ್",
+    "Chamarajanagara": "ಚಾಮರಾಜನಗರ",
+    "Chikkaballapura": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+    "Chikkamagaluru": "ಚಿಕ್ಕಮಗಳೂರು",
+    "Chitradurga": "ಚಿತ್ರದುರ್ಗ",
+    "Dakshina Kannada": "ದಕ್ಷಿಣ ಕನ್ನಡ",
+    "Davanagere": "ದಾವಣಗೆರೆ",
+    "Dharwad": "ಧಾರವಾಡ",
+    "Gadag": "ಗದಗ",
+    "Hassan": "ಹಾಸನ",
+    "Haveri": "ಹಾವೇರಿ",
+    "Kalaburagi": "ಕಲಬುರಗಿ",
+    "Kodagu": "ಕೊಡಗು",
+    "Kolar": "ಕೋಲಾರ",
+    "Koppala": "ಕೊಪ್ಪಳ",
+    "Mandya": "ಮಂಡ್ಯ",
+    "Mysuru": "ಮೈಸೂರು",
+    "Raichur": "ರಾಯಚೂರು",
+    "Ramanagara": "ರಾಮನಗರ",
+    "Shivamogga": "ಶಿವಮೊಗ್ಗ",
+    "Tumakuru": "ತುಮಕೂರು",
+    "Udupi": "ಉಡುಪಿ",
+    "Uttara Kannada": "ಉತ್ತರ ಕನ್ನಡ",
+    "Vijayanagara": "ವಿಜಯನಗರ",
+    "Vijayapura": "ವಿಜಯಪುರ",
+    "Yadgir": "ಯಾದಗಿರಿ"
+};
+
+// REGION KANNADA TRANSLATIONS
+
+const regionKannada = {
+    "North Karnataka": "ಉತ್ತರ ಕರ್ನಾಟಕ",
+    "South Karnataka": "ದಕ್ಷಿಣ ಕರ್ನಾಟಕ",
+    "Malnad": "ಮಲೆನಾಡು",
+    "Coastal Karnataka": "ಕರಾವಳಿ ಕರ್ನಾಟಕ"
+};
+
+// ==========================================
+// LANGUAGE FUNCTIONS
+// ==========================================
+
+function currentLanguage() {
+    return typeof getLanguage === "function"
+        ? getLanguage()
+        : (localStorage.getItem("selectedLanguage") || "en");
+}
+
+function translateDistrictOptions() {
+
+    const language = currentLanguage();
+    const districtSelect = document.getElementById("district");
+
+    Array.from(districtSelect.options).forEach(option => {
+
+        const value = option.value;
+
+        if (!value) {
+            option.textContent = language === "kn"
+                ? "ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+                : "Select District";
+        } else {
+            option.textContent = language === "kn"
+                ? districtKannada[value]
+                : value;
+        }
+
+    });
+}
+
+function translateSelectOptions() {
+
+    const language = currentLanguage();
+
+    document.querySelectorAll("[data-option-key]").forEach(option => {
+
+        if (typeof t === "function") {
+            option.textContent = t(option.dataset.optionKey);
+        }
+
+    });
+
+    translateDistrictOptions();
+}
+
+// ==========================================
+// UPDATE REGION AUTOMATICALLY
+// ==========================================
+
+const districtSelect = document.getElementById("district");
+const regionInput = document.getElementById("region");
+
+function updateRegion() {
+
+    const region = districtRegions[districtSelect.value] || "";
+
+    regionInput.value = currentLanguage() === "kn"
+        ? (regionKannada[region] || "")
+        : region;
+}
+
+districtSelect.addEventListener("change", updateRegion);
+
+// ==========================================
+// SAMPLE TOP 3 RESULTS
+// REPLACE WITH MODEL API RESPONSE LATER
+// ==========================================
+
+const topCrops = [
+
+    {
+        name: "Rice",
+        descriptionKey: "highestRecommended",
+        tagKey: "bestMatch"
+    },
+
+    {
+        name: "Maize",
+        descriptionKey: "secondRecommended",
+        tagKey: "alternative"
+    },
+
+    {
+        name: "Groundnut",
+        descriptionKey: "thirdRecommended",
+        tagKey: "alternative"
+    }
+
+];
+
+// ==========================================
+// RENDER CROP RESULTS
+// ==========================================
+
+function renderCropResults() {
+
+    const cropResults = document.getElementById("cropResults");
+
+    cropResults.innerHTML = "";
+
+    topCrops.forEach(function(crop, index) {
+
+        const card = document.createElement("div");
+        card.className = "crop-card";
+
+        const number = document.createElement("div");
+        number.className = "crop-number";
+        number.textContent = "0" + (index + 1);
+
+        const info = document.createElement("div");
+        info.className = "crop-info";
+
+        const heading = document.createElement("h3");
+        heading.textContent = currentLanguage() === "kn"
+            ? ({
+                "Rice": "ಅಕ್ಕಿ",
+                "Maize": "ಮೆಕ್ಕೆಜೋಳ",
+                "Groundnut": "ನೆಲಗಡಲೆ"
+            }[crop.name] || crop.name)
+            : crop.name;
+
+        const description = document.createElement("p");
+
+        description.textContent = typeof t === "function"
+            ? t(crop.descriptionKey)
+            : "";
+
+        const tag = document.createElement("span");
+        tag.className = "crop-tag";
+
+        tag.textContent = typeof t === "function"
+            ? t(crop.tagKey)
+            : "";
+
+        // VIEW DETAILS BUTTON
+
+        const detailsButton = document.createElement("button");
+
+        detailsButton.className = "view-details-btn";
+        detailsButton.type = "button";
+
+        detailsButton.textContent = currentLanguage() === "kn"
+            ? "ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+            : "View Details";
+
+        // OPEN SEPARATE CROP DETAILS PAGE
+
+        detailsButton.onclick = function() {
+
+            window.location.href =
+                "crop-details.html?crop=" +
+                encodeURIComponent(crop.name);
+
+        };
+
+        info.appendChild(heading);
+        info.appendChild(description);
+        info.appendChild(tag);
+        info.appendChild(detailsButton);
+
+        card.appendChild(number);
+        card.appendChild(info);
+
+        cropResults.appendChild(card);
+
+    });
+}
+
+// ==========================================
+// GET RECOMMENDATIONS
+// ==========================================
+
+function getRecommendations() {
+
+    // SAMPLE RESULTS ONLY
+    // MODEL INTEGRATION WILL BE ADDED LATER
+
+    renderCropResults();
+
+    document.getElementById("resultsSection").style.display = "block";
+
+    document.getElementById("resultsSection").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+// ==========================================
+// EDIT DETAILS
+// ==========================================
+
+function editDetails() {
+
+    document.getElementById("resultsSection").style.display = "none";
+
+    document.querySelector(".form-container").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+// ==========================================
+// FORM SUBMISSION
+// ==========================================
+
+const farmForm = document.getElementById("farmForm");
+
+farmForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    getRecommendations();
+
+});
+
+// ==========================================
+// LANGUAGE INITIALIZATION
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    translateSelectOptions();
+    updateRegion();
+
+});
+
+// ==========================================
+// RE-RENDER WHEN LANGUAGE CHANGES
+// ==========================================
+
+const originalApplyLanguage = window.applyLanguage;
+
+if (typeof originalApplyLanguage === "function") {
+
+    window.applyLanguage = function() {
+
+        originalApplyLanguage();
+
+        translateSelectOptions();
+        updateRegion();
+
+        if (
+            document.getElementById("resultsSection").style.display === "block"
+        ) {
+            renderCropResults();
+        }
+
+    };
+
+}
+
+</script>
+
+</body>
+</html>
