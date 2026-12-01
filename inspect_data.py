@@ -1,73 +1,32 @@
-import pandas as pd
-from pathlib import Path
 
-# Step 1: Define dataset paths
-BASE_DIR = Path(__file__).resolve().parent
+import csv
+from collections import defaultdict
 
-EXCEL_PATH = BASE_DIR / "dataset" / "karnataka_crop_dataset_v2_cleaned.xlsx"
-CSV_PATH = BASE_DIR / "dataset" / "karnataka_crop_data.csv"
+file_path = "Karnataka_crop_dataset_v2_cleaned.csv"
 
-# Step 2: Load Excel dataset
-df = pd.read_excel(EXCEL_PATH)
+crop_data = defaultdict(lambda: {
+    "count": 0,
+    "n": [],
+    "p": [],
+    "k": [],
+    "ph": []
+})
 
-print("Excel dataset loaded successfully!")
+with open(file_path, "r", encoding="utf-8-sig") as file:
+    reader = csv.DictReader(file)
 
-# Step 3: Convert Excel into CSV
-df.to_csv(CSV_PATH, index=False)
+    for row in reader:
+        if row["label"].strip().lower() == "rice":
+            crop_data[row["district"].strip()]["count"] += 1
 
-print("Excel converted into CSV successfully!")
+            for field in ["n", "p", "k", "ph"]:
+                crop_data[row["district"].strip()][field].append(
+                    float(row[field])
+                )
 
-# Step 4: Display first five rows
-print("\n========== FIRST FIVE ROWS ==========")
-print(df.head())
+for district, values in sorted(crop_data.items()):
+    print(f"\n{district} - Records: {values['count']}")
 
-# Step 5: Dataset shape
-print("\n========== DATASET SHAPE ==========")
-print("Total Rows:", df.shape[0])
-print("Total Columns:", df.shape[1])
-
-# Step 6: Column names
-print("\n========== COLUMN NAMES ==========")
-print(df.columns.tolist())
-
-# Step 7: Data types
-print("\n========== DATA TYPES ==========")
-print(df.dtypes)
-
-# Step 8: Missing values
-print("\n========== MISSING VALUES ==========")
-print(df.isnull().sum())
-
-# Step 9: Duplicate records
-print("\n========== DUPLICATE RECORDS ==========")
-print("Duplicates:", df.duplicated().sum())
-
-# Step 10: Statistical summary
-print("\n========== STATISTICAL SUMMARY ==========")
-print(df.describe(include="all"))
-
-# Step 11: Unique values
-print("\n========== UNIQUE VALUES ==========")
-print(df.nunique())
-
-# Step 12: Crop distribution
-print("\n========== CROP DISTRIBUTION ==========")
-print(df["label"].value_counts())
-
-# Step 13: Soil types
-print("\n========== SOIL TYPES ==========")
-print(df["soil_type"].value_counts())
-
-# Step 14: Seasons
-print("\n========== SEASONS ==========")
-print(df["season"].value_counts())
-
-# Step 15: Districts
-print("\n========== DISTRICTS ==========")
-print(df["district"].unique())
-
-# Step 16: Numerical ranges
-print("\n========== NUMERICAL RANGES ==========")
-print(df.describe().loc[["min", "max", "mean"]])
-
-print("\nDataset inspection completed successfully!")
+    for field in ["n", "p", "k", "ph"]:
+        average = sum(values[field]) / len(values[field])
+        print(f"{field}: {average:.2f}")

@@ -770,13 +770,17 @@ function translateSelectOptions() {
 const districtSelect = document.getElementById("district");
 const regionInput = document.getElementById("region");
 
+// Keep the English region for the ML model
+let selectedRegionEnglish = "";
+
 function updateRegion() {
 
-    const region = districtRegions[districtSelect.value] || "";
+    selectedRegionEnglish = districtRegions[districtSelect.value] || "";
 
+    // Display the region in the selected language
     regionInput.value = currentLanguage() === "kn"
-        ? (regionKannada[region] || "")
-        : region;
+        ? (regionKannada[selectedRegionEnglish] || "")
+        : selectedRegionEnglish;
 }
 
 districtSelect.addEventListener("change", updateRegion);
@@ -786,95 +790,74 @@ districtSelect.addEventListener("change", updateRegion);
 // REPLACE WITH MODEL API RESPONSE LATER
 // ==========================================
 
-const topCrops = [
 
-    {
-        name: "Rice",
-        descriptionKey: "highestRecommended",
-        tagKey: "bestMatch"
-    },
-
-    {
-        name: "Maize",
-        descriptionKey: "secondRecommended",
-        tagKey: "alternative"
-    },
-
-    {
-        name: "Groundnut",
-        descriptionKey: "thirdRecommended",
-        tagKey: "alternative"
-    }
-
-];
 
 // ==========================================
 // RENDER CROP RESULTS
 // ==========================================
 
-function renderCropResults() {
+// Store the latest recommendations from the ML model
+let latestRecommendations = [];
+
+function renderCropResults(recommendations = latestRecommendations) {
 
     const cropResults = document.getElementById("cropResults");
-
     cropResults.innerHTML = "";
 
-    topCrops.forEach(function(crop, index) {
+    recommendations.forEach(function(item, index) {
 
+        const rawCropName = String(item.crop || "").trim();
+
+        // Match the model crop name with crop details
+        const matchedName = Object.keys(cropDetails).find(
+            name => name.toLowerCase() === rawCropName.toLowerCase()
+        ) || rawCropName;
+
+        const cropInfoData = cropDetails[matchedName];
+
+        // Display Kannada or English crop name
+        const displayName = currentLanguage() === "kn" && cropInfoData
+            ? cropInfoData.kannadaName
+            : matchedName;
+
+        // Create crop card
         const card = document.createElement("div");
         card.className = "crop-card";
 
         const number = document.createElement("div");
         number.className = "crop-number";
-        number.textContent = "0" + (index + 1);
+        number.textContent = String(index + 1).padStart(2, "0");
 
         const info = document.createElement("div");
         info.className = "crop-info";
 
         const heading = document.createElement("h3");
-        heading.textContent = currentLanguage() === "kn"
-            ? ({
-                "Rice": "ಅಕ್ಕಿ",
-                "Maize": "ಮೆಕ್ಕೆಜೋಳ",
-                "Groundnut": "ನೆಲಗಡಲೆ"
-            }[crop.name] || crop.name)
-            : crop.name;
+        heading.textContent = displayName;
 
-        const description = document.createElement("p");
-
-        description.textContent = typeof t === "function"
-            ? t(crop.descriptionKey)
-            : "";
+        const confidence = document.createElement("p");
+        confidence.textContent = currentLanguage() === "kn"
+            ? `ಮಾದರಿ ವಿಶ್ವಾಸ: ${Number(item.confidence).toFixed(2)}%`
+            : `Model confidence: ${Number(item.confidence).toFixed(2)}%`;
 
         const tag = document.createElement("span");
         tag.className = "crop-tag";
-
-        tag.textContent = typeof t === "function"
-            ? t(crop.tagKey)
-            : "";
-
-        // VIEW DETAILS BUTTON
+        tag.textContent = index === 0
+            ? (currentLanguage() === "kn" ? "ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ" : "Best Match")
+            : (currentLanguage() === "kn" ? "ಪರ್ಯಾಯ" : "Alternative");
 
         const detailsButton = document.createElement("button");
-
         detailsButton.className = "view-details-btn";
-        detailsButton.type = "button";
-
         detailsButton.textContent = currentLanguage() === "kn"
-            ? "ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+            ? "ವಿವರಗಳನ್ನು ನೋಡಿ"
             : "View Details";
 
-        // OPEN SEPARATE CROP DETAILS PAGE
-
-        detailsButton.onclick = function() {
-
+        detailsButton.addEventListener("click", function() {
             window.location.href =
-                "crop-details.html?crop=" +
-                encodeURIComponent(crop.name);
-
-        };
+                "crop-details.html?crop=" + encodeURIComponent(matchedName);
+        });
 
         info.appendChild(heading);
-        info.appendChild(description);
+        info.appendChild(confidence);
         info.appendChild(tag);
         info.appendChild(detailsButton);
 
@@ -882,7 +865,6 @@ function renderCropResults() {
         card.appendChild(info);
 
         cropResults.appendChild(card);
-
     });
 }
 
@@ -890,22 +872,90 @@ function renderCropResults() {
 // GET RECOMMENDATIONS
 // ==========================================
 
-function getRecommendations() {
+async function getRecommendations() {
 
-    // SAMPLE RESULTS ONLY
-    // MODEL INTEGRATION WILL BE ADDED LATER
+    const farmForm = document.getElementById("farmForm");
 
-    renderCropResults();
+    // Check that all required fields are valid
+    if (!farmForm.reportValidity()) {
+        return;
+    }
 
-    document.getElementById("resultsSection").style.display = "block";
+    const submitButton = farmForm.querySelector('button[type="submit"]');
 
-    document.getElementById("resultsSection").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    try {
 
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Generating...";
+        }
+
+        // Collect farmer's input
+        const formData = {
+            n: Number(document.getElementById("n").value),
+            p: Number(document.getElementById("p").value),
+            k: Number(document.getElementById("k").value),
+            temperature: Number(document.getElementById("temperature").value),
+            humidity: Number(document.getElementById("humidity").value),
+            ph: Number(document.getElementById("ph").value),
+            rainfall: Number(document.getElementById("rainfall").value),
+
+            district: document.getElementById("district").value,
+            region: selectedRegionEnglish,
+            soil_type: document.getElementById("soil_type").value,
+            season: document.getElementById("season").value
+        };
+
+        // Send data to Flask backend
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Prediction failed.");
+        }
+
+        if (!result.success || !Array.isArray(result.recommendations)) {
+            throw new Error("Invalid response from the prediction server.");
+        }
+
+        // Store and display actual model recommendations
+        latestRecommendations = result.recommendations;
+
+        renderCropResults();
+
+        document.getElementById("resultsSection").style.display = "block";
+
+        document.getElementById("resultsSection").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+
+        console.error("Prediction error:", error);
+
+        const cropResults = document.getElementById("cropResults");
+        cropResults.textContent = error instanceof TypeError
+            ? "Could not connect to the prediction server. Please check that the Flask backend is running."
+            : error.message;
+
+        document.getElementById("resultsSection").style.display = "block";
+
+    } finally {
+
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "Get Crop Recommendations";
+        }
+    }
 }
-
 // ==========================================
 // EDIT DETAILS
 // ==========================================

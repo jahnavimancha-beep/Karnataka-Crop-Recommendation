@@ -194,6 +194,15 @@ nav a {
     display: flex;
     flex-direction: column;
 }
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c5cec6;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
 
 label {
     font-weight: bold;
@@ -202,14 +211,15 @@ label {
     font-size: 15px;
 }
 
-input {
+input, select {
     width: 100%;
     padding: 12px;
     border: 1px solid #c5cec6;
     border-radius: 9px;
     font-size: 15px;
-    background: #eaf4e4;
+    background: white;
     outline: none;
+    box-sizing: border-box;
 }
 
 input[readonly] {
@@ -439,6 +449,23 @@ input[readonly] {
         animation: none;
     }
 }
+.view-details-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 9px 18px;
+    background: #087333;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.view-details-btn:hover {
+    background: #07552b;
+}
 </style>
 </head>
 
@@ -528,9 +555,9 @@ input[readonly] {
 
             <div class="input-group">
                 <label for="n" data-i18n="nitrogen">Nitrogen (N)</label>
-                <input type="number" id="n" name="n"
+                <input type="number" id="n" name="n" step="any"
                 data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data" readonly required>
+                placeholder="Waiting for soil data"  required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -538,9 +565,9 @@ input[readonly] {
 
             <div class="input-group">
                 <label for="p" data-i18n="phosphorus">Phosphorus (P)</label>
-                <input type="number" id="p" name="p"
+                <input type="number" id="p" name="p" step="any"
                 data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data" readonly required>
+                placeholder="Waiting for soil data"  required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -548,9 +575,9 @@ input[readonly] {
 
             <div class="input-group">
                 <label for="k" data-i18n="potassium">Potassium (K)</label>
-                <input type="number" id="k" name="k"
+                <input type="number" id="k" name="k" step="any"
                 data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data" readonly required>
+                placeholder="Waiting for soil data"  required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -558,9 +585,9 @@ input[readonly] {
 
             <div class="input-group">
                 <label for="ph" data-i18n="soilPH">Soil pH</label>
-                <input type="number" id="ph" name="ph"
+                <input type="number" id="ph" name="ph" step="any"
                 data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data" readonly required>
+                placeholder="Waiting for soil data"  required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -576,38 +603,46 @@ input[readonly] {
 
             <div class="input-group">
                 <label for="temperature" data-i18n="temperature">Temperature (°C)</label>
-                <input type="number" id="temperature" name="temperature"
+                <input type="number" id="temperature" name="temperature" step="any"
                 data-i18n-placeholder="waitingWeatherData"
-                placeholder="Waiting for weather data" readonly required>
+                placeholder="Waiting for weather data"  required>
             </div>
 
             <div class="input-group">
                 <label for="humidity" data-i18n="humidity">Humidity (%)</label>
-                <input type="number" id="humidity" name="humidity"
+                <input type="number" id="humidity" name="humidity" step="any"
                 data-i18n-placeholder="waitingWeatherData"
-                placeholder="Waiting for weather data" readonly required>
+                placeholder="Waiting for weather data"  required>
             </div>
 
             <div class="input-group">
                 <label for="rainfall" data-i18n="rainfall">Rainfall (mm)</label>
-                <input type="number" id="rainfall" name="rainfall"
+                <input type="number" id="rainfall" name="rainfall" step="any"
                 data-i18n-placeholder="waitingWeatherData"
-                placeholder="Waiting for weather data" readonly required>
+                placeholder="Waiting for weather data"  required>
             </div>
 
         </div>
 
         <div class="section-title" data-i18n="farmDetails">
+            
             Farm Details
         </div>
-
-        <div class="input-grid">
+<div class="input-grid"></div>
+        
 
             <div class="input-group">
                 <label for="soil_type" data-i18n="soilType">Soil Type</label>
-                <input type="text" id="soil_type" name="soil_type"
-                data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data" readonly required>
+
+                <select id="soil_type" name="soil_type" required>
+                    <option value="" data-i18n="selectSoilType">Select Soil Type</option>
+                    <option value="Alluvial" data-option-key="alluvial" data-i18n="alluvial">Alluvial</option>
+                    <option value="Black" data-option-key="black" data-i18n="black">Black</option>
+                    <option value="Laterite" data-option-key="laterite" data-i18n="laterite">Laterite</option>
+                    <option value="Loamy" data-option-key="loamy" data-i18n="loamy">Loamy</option>
+                    <option value="Red" data-option-key="red" data-i18n="red">Red</option>
+                    <option value="Sandy" data-option-key="sandy" data-i18n="sandy">Sandy</option>
+                </select>
             </div>
 
             <div class="input-group">
@@ -670,6 +705,7 @@ input[readonly] {
 </div>
 
 <script src="language.js"></script>
+<script src="cropDetails_39_crops.js"></script>
 
 <script>
 
@@ -677,6 +713,75 @@ input[readonly] {
 function translate(key) {
     return typeof t === "function" ? t(key) : key;
 }
+
+function renderCropResults(recommendations) {
+
+    const cropResults = document.getElementById("cropResults");
+    cropResults.innerHTML = "";
+
+    recommendations.forEach(function(item, index) {
+
+        const rawCropName = String(item.crop || "").trim();
+
+        // Match model crop name with crop details
+        const matchedName = Object.keys(cropDetails).find(
+            name => name.toLowerCase() === rawCropName.toLowerCase()
+        ) || rawCropName;
+
+        const cropInfoData = cropDetails[matchedName];
+
+        // Display crop name in selected language
+        const displayName = getLanguage() === "kn" && cropInfoData
+            ? cropInfoData.kannadaName
+            : matchedName;
+
+        const card = document.createElement("div");
+        card.className = "crop-card";
+
+        const number = document.createElement("div");
+        number.className = "crop-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const info = document.createElement("div");
+        info.className = "crop-info";
+
+        const heading = document.createElement("h3");
+        heading.textContent = displayName;
+
+        const confidence = document.createElement("p");
+        confidence.textContent = getLanguage() === "kn"
+            ? `ಮಾದರಿ ವಿಶ್ವಾಸ: ${Number(item.confidence).toFixed(2)}%`
+            : `Model confidence: ${Number(item.confidence).toFixed(2)}%`;
+
+        const tag = document.createElement("span");
+        tag.className = "crop-tag";
+        tag.textContent = index === 0
+            ? translate("bestMatch")
+            : translate("alternative");
+
+        const detailsButton = document.createElement("button");
+        detailsButton.className = "view-details-btn";
+        detailsButton.textContent = getLanguage() === "kn"
+            ? "ವಿವರಗಳನ್ನು ನೋಡಿ"
+            : "View Details";
+
+        detailsButton.addEventListener("click", function() {
+            window.location.href =
+                "crop-details.html?crop=" + encodeURIComponent(matchedName);
+        });
+
+        info.appendChild(heading);
+        info.appendChild(confidence);
+        info.appendChild(tag);
+        info.appendChild(detailsButton);
+
+        card.appendChild(number);
+        card.appendChild(info);
+
+        cropResults.appendChild(card);
+    });
+}
+
 
 // DISTRICT AND REGION MAPPING
 
@@ -772,13 +877,16 @@ const seasonKannada = {
 
 // Translate detected district, region and season for display.
 // Keep the original English values for the future ML model.
+// Keep original English values for the ML model
 function updateDetectedTranslations() {
+
     const lang = getLanguage();
 
-    const district = document.getElementById("district").value;
-    const region = document.getElementById("region").value;
-    const season = document.getElementById("season").value;
+    const district = document.getElementById("district").dataset.english || "";
+    const region = document.getElementById("region").dataset.english || "";
+    const season = document.getElementById("season").dataset.english || "";
 
+    // Display translated values
     document.getElementById("district").value =
         lang === "kn" ? (districtKannada[district] || district) : district;
 
@@ -795,8 +903,42 @@ function updateDetectedTranslations() {
         region ? (lang === "kn" ? regionKannada[region] : region) : translate("notDetected");
 }
 
-// GPS DETECTION
+async function fetchWeather(lat, lon) {
 
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&daily=precipitation_sum&forecast_days=7&timezone=auto`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Weather data could not be retrieved.");
+        }
+
+        const weather = await response.json();
+
+        const temperature = weather.current.temperature_2m;
+        const humidity = weather.current.relative_humidity_2m;
+
+        const rainfall = weather.daily.precipitation_sum.reduce(
+            (total, value) => total + value, 0
+        );
+
+        document.getElementById("temperature").value = temperature;
+        document.getElementById("humidity").value = humidity;
+        document.getElementById("rainfall").value = rainfall.toFixed(2);
+
+        console.log("Weather data:", {
+            temperature,
+            humidity,
+            rainfall
+        });
+
+    } catch (error) {
+        console.error("Weather error:", error);
+        alert("Unable to retrieve weather data. Please try again.");
+    }
+}
+// GPS DETECTION
 async function detectLocation() {
     const status = document.getElementById("gpsStatus");
     const button = document.getElementById("detectBtn");
@@ -851,13 +993,19 @@ async function detectLocation() {
                 const region = districtRegions[matchedDistrict];
                 const season = getCurrentSeason();
 
-                document.getElementById("district").value = matchedDistrict;
-                document.getElementById("region").value = region;
-                document.getElementById("season").value = season;
+               // Store original English values
+document.getElementById("district").dataset.english = matchedDistrict;
+document.getElementById("region").dataset.english = region;
+document.getElementById("season").dataset.english = season;
 
-                updateDetectedTranslations();
+// Display values in the selected language
+// Display values in the selected language
+updateDetectedTranslations();
 
-                status.textContent = translate("locationSuccess");
+// Fetch weather data using GPS coordinates
+await fetchWeather(lat, lon);
+
+status.textContent = translate("locationSuccess");
 
             } catch (error) {
                 const errorKeys = {
@@ -920,50 +1068,83 @@ document.getElementById("farmForm").addEventListener(
 
 // SAMPLE RESULTS FOR FRONTEND TESTING
 
-function getRecommendations() {
-    const topCrops = [
-        {
-            name: "Rice",
-            descriptionKey: "highestRecommended",
-            tagKey: "bestMatch"
-        },
-        {
-            name: "Maize",
-            descriptionKey: "secondRecommended",
-            tagKey: "alternative"
-        },
-        {
-            name: "Groundnut",
-            descriptionKey: "thirdRecommended",
-            tagKey: "alternative"
-        }
+
+
+async function getRecommendations() {
+
+    const fields = [
+        "n", "p", "k",
+        "temperature", "humidity", "ph", "rainfall",
+        "soil_type", "season", "district", "region"
     ];
 
-    const cropResults = document.getElementById("cropResults");
-    cropResults.innerHTML = "";
+    const data = {};
 
-    topCrops.forEach(function(crop, index) {
-        const card = document.createElement("div");
-        card.className = "crop-card";
+    // 1. Collect and validate all input values
+    for (const field of fields) {
 
-        card.innerHTML = `
-            <div class="crop-number">0${index + 1}</div>
-            <div class="crop-info">
-                <h3>${crop.name}</h3>
-                <p>${translate(crop.descriptionKey)}</p>
-                <span class="crop-tag">${translate(crop.tagKey)}</span>
-            </div>
-        `;
+        const element = document.getElementById(field);
 
-        cropResults.appendChild(card);
-    });
+        if (!element || element.value.trim() === "") {
+            alert("Please fill in all required fields.");
+            return;
+        }
 
-    document.getElementById("resultsSection").style.display = "block";
+        data[field] = element.dataset.english || element.value.trim();
+    }
 
-    document.getElementById("resultsSection").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    // 2. Send input data to Flask backend
+    console.log("DATA SENT TO BACKEND:", data);
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:5000/predict",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            }
+        );
+
+        const result = await response.json();
+
+        // 3. Handle backend errors
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Prediction failed."
+            );
+        }
+
+        // 4. Display actual ML model recommendations
+        if (!result.recommendations ||
+            result.recommendations.length === 0) {
+            throw new Error("No crop recommendations received.");
+        }
+
+        renderCropResults(result.recommendations);
+
+        // 5. Show results section
+        const resultsSection =
+            document.getElementById("resultsSection");
+
+        resultsSection.style.display = "block";
+
+        resultsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+
+        console.error("Prediction error:", error);
+
+        alert(
+            error.message ||
+            "Unable to get crop recommendations."
+        );
+    }
 }
 
 function editDetails() {
