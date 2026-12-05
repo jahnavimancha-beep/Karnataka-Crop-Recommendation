@@ -904,23 +904,60 @@ function updateDetectedTranslations() {
 }
 
 async function fetchWeather(lat, lon) {
-
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&daily=precipitation_sum&forecast_days=7&timezone=auto`;
-
     try {
-        const response = await fetch(url);
+        // Get current temperature and humidity
+        const forecastUrl =
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&timezone=auto`;
 
-        if (!response.ok) {
+        const forecastResponse = await fetch(forecastUrl);
+
+        if (!forecastResponse.ok) {
             throw new Error("Weather data could not be retrieved.");
         }
 
-        const weather = await response.json();
+        const weather = await forecastResponse.json();
 
         const temperature = weather.current.temperature_2m;
         const humidity = weather.current.relative_humidity_2m;
 
-        const rainfall = weather.daily.precipitation_sum.reduce(
-            (total, value) => total + value, 0
+        // Determine the beginning of the current season
+        const now = new Date();
+        const month = now.getMonth() + 1;
+        const year = now.getFullYear();
+
+        let startDate;
+
+        if (month >= 6 && month <= 10) {
+            startDate = `${year}-06-01`;
+        } else if (month === 4 || month === 5) {
+            startDate = `${year}-04-01`;
+        } else if (month === 11 || month === 12) {
+            startDate = `${year}-11-01`;
+        } else {
+            startDate = `${year - 1}-11-01`;
+        }
+
+        // Open-Meteo archive has a data delay, so use 5 days ago
+        const end = new Date();
+        end.setDate(end.getDate() - 5);
+
+        const endDate =
+            `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, "0")}-${String(end.getDate()).padStart(2, "0")}`;
+
+        // Get rainfall from the start of the season
+        const rainfallUrl =
+            `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${startDate}&end_date=${endDate}&daily=precipitation_sum&timezone=Asia%2FKolkata`;
+
+        const rainfallResponse = await fetch(rainfallUrl);
+
+        if (!rainfallResponse.ok) {
+            throw new Error("Rainfall data could not be retrieved.");
+        }
+
+        const rainfallData = await rainfallResponse.json();
+
+        const rainfall = rainfallData.daily.precipitation_sum.reduce(
+            (total, value) => total + (value || 0), 0
         );
 
         document.getElementById("temperature").value = temperature;
