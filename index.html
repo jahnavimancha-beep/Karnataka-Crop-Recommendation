@@ -7,27 +7,99 @@
 
     <title>Green Guide | Smart Crop Recommendation</title>
 
-    <!-- Connect CSS -->
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- AI Assistant Button Styling -->
+    <style>
+
+        /* Header Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* AI Assistant Button */
+        .ai-assistant-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            background: #174C35;
+            color: #ffffff;
+
+            padding: 12px 24px;
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+
+            white-space: nowrap;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .ai-assistant-btn:hover {
+            background: #398354;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 76, 53, 0.2);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+
+            header {
+                gap: 10px;
+            }
+
+            .ai-assistant-btn {
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <!-- Header Section -->
+    <!-- =================================
+         HEADER SECTION
+    ================================== -->
 
     <header>
+
+        <!-- Logo -->
         <div class="logo">
             🌱 Green Guide
             <small>Grow Smarter, Farm Better</small>
         </div>
+
+        <!-- AI Assistant Navigation -->
+        <a href="./green guide-Chatbot/index.html"
+           class="ai-assistant-btn">
+
+            ✨ AI Assistant
+
+        </a>
+
     </header>
 
 
-    <!-- Home / Hero Section -->
+    <!-- =================================
+         HOME / HERO SECTION
+    ================================== -->
 
     <section class="hero">
 
@@ -54,12 +126,13 @@
     </section>
 
 
-    <!-- Features Section -->
+    <!-- =================================
+         FEATURES SECTION
+    ================================== -->
 
     <section class="features">
 
         <!-- Soil Analysis -->
-
         <div class="feature-card">
 
             <div class="feature-icon">
@@ -79,7 +152,6 @@
 
 
         <!-- Weather Conditions -->
-
         <div class="feature-card">
 
             <div class="feature-icon">
@@ -99,7 +171,6 @@
 
 
         <!-- Crop Suggestions -->
-
         <div class="feature-card">
 
             <div class="feature-icon">
@@ -120,7 +191,9 @@
     </section>
 
 
-    <!-- Why Choose Us Section -->
+    <!-- =================================
+         WHY CHOOSE US SECTION
+    ================================== -->
 
     <section class="why-us">
 
@@ -176,7 +249,9 @@
     </section>
 
 
-    <!-- Footer Section -->
+    <!-- =================================
+         FOOTER SECTION
+    ================================== -->
 
     <footer>
 

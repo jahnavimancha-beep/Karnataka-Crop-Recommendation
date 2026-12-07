@@ -14,13 +14,14 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eaf7df, #f7fff1, #dff0d2);
+    background: linear-gradient(135deg,#eaf7df,#f7fff1,#dff0d2);
     min-height: 100vh;
     overflow-x: hidden;
 }
 
+/* HEADER */
 header {
-    background: linear-gradient(90deg, #07552b, #087333);
+    background: linear-gradient(90deg,#07552b,#087333);
     color: white;
     padding: 18px 4%;
     display: flex;
@@ -46,6 +47,7 @@ nav a {
     font-size: 16px;
 }
 
+/* PAGE HEADING */
 .heading {
     text-align: center;
     margin: 28px 10px;
@@ -63,14 +65,15 @@ nav a {
     color: #52645a;
 }
 
+/* FORM */
 .form-container {
     width: 82%;
     max-width: 1100px;
     margin: 0 auto 45px;
     padding: 30px;
-    background: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,.96);
     border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(24,85,38,0.16);
+    box-shadow: 0 8px 30px rgba(24,85,38,.16);
     position: relative;
     z-index: 1;
 }
@@ -101,6 +104,7 @@ nav a {
     font-weight: bold;
 }
 
+/* GPS */
 .gps-box {
     background: #f0f8eb;
     border: 1px solid #c9dfbd;
@@ -121,7 +125,7 @@ nav a {
 }
 
 .gps-btn {
-    background: linear-gradient(90deg, #087333, #168c3b);
+    background: linear-gradient(90deg,#087333,#168c3b);
     color: white;
     border: none;
     padding: 14px 32px;
@@ -130,7 +134,7 @@ nav a {
     font-weight: bold;
     cursor: pointer;
     margin-top: 15px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .gps-btn:hover {
@@ -139,7 +143,7 @@ nav a {
 }
 
 .gps-btn:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: wait;
 }
 
@@ -152,7 +156,7 @@ nav a {
 
 .location-details {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 12px;
     margin-top: 18px;
     text-align: left;
@@ -176,16 +180,17 @@ nav a {
     font-size: 14px;
 }
 
+/* INPUTS */
 .input-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 18px 28px;
     padding: 0 12px;
 }
 
 .three-columns {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 22px;
     padding: 0 12px;
 }
@@ -193,15 +198,6 @@ nav a {
 .input-group {
     display: flex;
     flex-direction: column;
-}
-input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #c5cec6;
-    border-radius: 9px;
-    font-size: 15px;
-    background: white;
-    outline: none;
 }
 
 label {
@@ -219,10 +215,15 @@ input, select {
     font-size: 15px;
     background: white;
     outline: none;
-    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    border-color: #17833d;
+    box-shadow: 0 0 5px rgba(23,131,61,.2);
 }
 
 input[readonly] {
+    background: #eaf4e4;
     cursor: not-allowed;
 }
 
@@ -232,18 +233,19 @@ input[readonly] {
     margin-top: 5px;
 }
 
+/* SUBMIT */
 .submit-btn {
     width: 100%;
     margin-top: 25px;
     padding: 15px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(90deg, #087333, #168c3b);
+    background: linear-gradient(90deg,#087333,#168c3b);
     color: white;
     font-size: 19px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .submit-btn:hover {
@@ -251,6 +253,12 @@ input[readonly] {
     transform: translateY(-2px);
 }
 
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* GRASS */
 .grass {
     position: fixed;
     bottom: 0;
@@ -260,9 +268,7 @@ input[readonly] {
     pointer-events: none;
 }
 
-.grass-left {
-    left: 0;
-}
+.grass-left { left: 0; }
 
 .grass-right {
     right: 0;
@@ -274,26 +280,27 @@ input[readonly] {
     bottom: 0;
     left: 50%;
     width: 22px;
-    background: linear-gradient(to top, #236b24, #69b83b, #a5d94e);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: linear-gradient(to top,#236b24,#69b83b,#a5d94e);
+    clip-path: polygon(50% 0,100% 100%,0 100%);
     transform-origin: bottom center;
     animation: grassSway 3s ease-in-out infinite alternate;
 }
 
-.grass span:nth-child(1) { height: 130px; animation-delay: -1s; }
-.grass span:nth-child(2) { height: 180px; animation-delay: -2s; }
-.grass span:nth-child(3) { height: 210px; animation-delay: -0.5s; }
-.grass span:nth-child(4) { height: 160px; animation-delay: -1.5s; }
-.grass span:nth-child(5) { height: 190px; animation-delay: -2.5s; }
-.grass span:nth-child(6) { height: 150px; animation-delay: -0.8s; }
-.grass span:nth-child(7) { height: 180px; animation-delay: -1.8s; }
-.grass span:nth-child(8) { height: 120px; animation-delay: -0.3s; }
+.grass span:nth-child(1) {height:130px;animation-delay:-1s;}
+.grass span:nth-child(2) {height:180px;animation-delay:-2s;}
+.grass span:nth-child(3) {height:210px;animation-delay:-.5s;}
+.grass span:nth-child(4) {height:160px;animation-delay:-1.5s;}
+.grass span:nth-child(5) {height:190px;animation-delay:-2.5s;}
+.grass span:nth-child(6) {height:150px;animation-delay:-.8s;}
+.grass span:nth-child(7) {height:180px;animation-delay:-1.8s;}
+.grass span:nth-child(8) {height:120px;animation-delay:-.3s;}
 
 @keyframes grassSway {
-    0% { transform: rotate(-12deg); }
-    100% { transform: rotate(12deg); }
+    0% {transform:rotate(-12deg);}
+    100% {transform:rotate(12deg);}
 }
 
+/* RESULTS */
 .results-container {
     display: none;
     width: 82%;
@@ -302,7 +309,7 @@ input[readonly] {
     padding: 30px;
     background: white;
     border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(24,85,38,0.16);
+    box-shadow: 0 8px 30px rgba(24,85,38,.16);
     position: relative;
     z-index: 1;
     scroll-margin-top: 20px;
@@ -336,12 +343,12 @@ input[readonly] {
     border: 1px solid #dce8dc;
     border-radius: 14px;
     background: #fbfef9;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .crop-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(24,85,38,0.10);
+    box-shadow: 0 5px 15px rgba(24,85,38,.10);
 }
 
 .crop-card:first-child {
@@ -355,6 +362,8 @@ input[readonly] {
     color: #168c3b;
     min-width: 45px;
 }
+
+.crop-info { flex: 1; }
 
 .crop-info h3 {
     color: #07552b;
@@ -377,6 +386,21 @@ input[readonly] {
     font-size: 12px;
     font-weight: bold;
 }
+
+.view-details-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 9px 18px;
+    background: #087333;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.view-details-btn:hover { background: #07552b; }
 
 .result-buttons {
     display: flex;
@@ -404,26 +428,121 @@ input[readonly] {
     color: white;
 }
 
-@media(max-width: 768px) {
-    .form-container,
-    .results-container {
+/* CHATBOT */
+.chatbot-widget {
+    position: fixed;
+    top: 105px;
+    right: 25px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.chatbot-label {
+    background: #07552b;
+    color: white;
+    border: none;
+    border-radius: 35px;
+    padding: 13px 25px;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,.18);
+    transition: .3s;
+}
+
+.chatbot-label:hover {
+    background: #087333;
+    transform: translateY(-2px);
+}
+
+.chatbot-launcher {
+    width: 75px;
+    height: 75px;
+    border: 3px solid #b7e66b;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,.18);
+    overflow: hidden;
+    transition: .3s;
+    padding: 4px;
+}
+
+.chatbot-launcher:hover {
+    transform: scale(1.07);
+}
+
+.chatbot-launcher img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.chatbot-panel {
+    display: none;
+    position: fixed;
+    top: 225px;
+    right: 25px;
+    width: 420px;
+    height: 560px;
+    max-height: calc(100vh - 245px);
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0,0,0,.25);
+    z-index: 10001;
+}
+
+.chatbot-panel.active {
+    display: block;
+    animation: chatbotAppear .25s ease;
+}
+
+@keyframes chatbotAppear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chatbot-panel iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.chatbot-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #07552b;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+@media(max-width:768px) {
+    .form-container,.results-container {
         width: 94%;
         padding: 22px 15px;
     }
 
-    .input-grid,
-    .three-columns,
-    .location-details {
+    .input-grid,.three-columns,.location-details {
         grid-template-columns: 1fr;
     }
 
-    .heading h1 {
-        font-size: 25px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
+    .heading h1 { font-size: 25px; }
+    .logo { font-size: 22px; }
 
     nav a {
         margin-left: 8px;
@@ -432,45 +551,45 @@ input[readonly] {
 
     .grass {
         width: 85px;
-        opacity: 0.55;
+        opacity: .55;
     }
 
-    .result-buttons {
-        flex-direction: column;
+    .result-buttons { flex-direction: column; }
+    .crop-card { padding: 15px; }
+
+    .chatbot-widget {
+        top: 90px;
+        right: 12px;
+        gap: 9px;
     }
 
-    .crop-card {
-        padding: 15px;
+    .chatbot-label {
+        font-size: 13px;
+        padding: 10px 17px;
+    }
+
+    .chatbot-launcher {
+        width: 62px;
+        height: 62px;
+    }
+
+    .chatbot-panel {
+        top: 205px;
+        right: 10px;
+        width: min(380px, calc(100vw - 20px));
+        height: min(540px, calc(100vh - 220px));
     }
 }
 
-@media(prefers-reduced-motion: reduce) {
-    .grass span {
-        animation: none;
-    }
-}
-.view-details-btn {
-    display: block;
-    margin-top: 12px;
-    padding: 9px 18px;
-    background: #087333;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.view-details-btn:hover {
-    background: #07552b;
+@media(prefers-reduced-motion:reduce) {
+    .grass span { animation: none; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- GRASS DECORATION -->
 <div class="grass grass-left">
     <span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
@@ -481,14 +600,16 @@ input[readonly] {
     <span></span><span></span><span></span><span></span>
 </div>
 
+<!-- HEADER -->
 <header>
     <div class="logo">Green <span>Guide</span></div>
     <nav>
         <a href="index.html" data-i18n="home">Home</a>
-        <a href="login.html" data-i18n="logout">Logout</a>
+        <a href="auth.html" data-i18n="logout">Logout</a>
     </nav>
 </header>
 
+<!-- PAGE HEADING -->
 <div class="heading">
     <h1 data-i18n="autoHeading">Soil &amp; Farming Details</h1>
     <p data-i18n="autoSubtitle">
@@ -496,12 +617,14 @@ input[readonly] {
     </p>
 </div>
 
+<!-- MAIN FORM -->
 <div class="form-container">
 
     <div class="form-title">
         <span data-i18n="automaticGPS">Automatic GPS</span>
     </div>
 
+    <!-- GPS BOX -->
     <div class="gps-box">
         <h2 data-i18n="detectFarmLocation">Detect Your Farm Location</h2>
 
@@ -510,7 +633,8 @@ input[readonly] {
         </p>
 
         <button type="button" class="gps-btn"
-                id="detectBtn" onclick="detectLocation()"
+                id="detectBtn"
+                onclick="detectLocation()"
                 data-i18n="detectMyLocation">
             Detect My Location
         </button>
@@ -521,7 +645,6 @@ input[readonly] {
         </div>
 
         <div class="location-details">
-
             <div class="location-item">
                 <strong data-i18n="latitude">Latitude</strong>
                 <span id="latitude" data-i18n="notDetected">Not detected</span>
@@ -541,23 +664,21 @@ input[readonly] {
                 <strong data-i18n="detectedRegion">Detected Region</strong>
                 <span id="detectedRegion" data-i18n="notDetected">Not detected</span>
             </div>
-
         </div>
     </div>
 
     <form id="farmForm">
 
+        <!-- SOIL NUTRIENTS -->
         <div class="section-title" data-i18n="soilNutrients">
             Soil Nutrients
         </div>
 
         <div class="input-grid">
-
             <div class="input-group">
                 <label for="n" data-i18n="nitrogen">Nitrogen (N)</label>
                 <input type="number" id="n" name="n" step="any"
-                data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data"  required>
+                       placeholder="Enter nitrogen value" required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -566,8 +687,7 @@ input[readonly] {
             <div class="input-group">
                 <label for="p" data-i18n="phosphorus">Phosphorus (P)</label>
                 <input type="number" id="p" name="p" step="any"
-                data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data"  required>
+                       placeholder="Enter phosphorus value" required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -576,8 +696,7 @@ input[readonly] {
             <div class="input-group">
                 <label for="k" data-i18n="potassium">Potassium (K)</label>
                 <input type="number" id="k" name="k" step="any"
-                data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data"  required>
+                       placeholder="Enter potassium value" required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
@@ -585,57 +704,52 @@ input[readonly] {
 
             <div class="input-group">
                 <label for="ph" data-i18n="soilPH">Soil pH</label>
-                <input type="number" id="ph" name="ph" step="any"
-                data-i18n-placeholder="waitingSoilData"
-                placeholder="Waiting for soil data"  required>
+                <input type="number" id="ph" name="ph"
+                       min="0" max="14" step="any"
+                       placeholder="Enter soil pH" required>
                 <small class="parameter-status" data-i18n="requiresSoilSource">
                     Requires soil data source
                 </small>
             </div>
-
         </div>
 
+        <!-- ENVIRONMENT -->
         <div class="section-title" data-i18n="environmentalDetails">
             Environmental Details
         </div>
 
         <div class="three-columns">
-
             <div class="input-group">
                 <label for="temperature" data-i18n="temperature">Temperature (°C)</label>
-                <input type="number" id="temperature" name="temperature" step="any"
-                data-i18n-placeholder="waitingWeatherData"
-                placeholder="Waiting for weather data"  required>
+                <input type="number" id="temperature" name="temperature"
+                       step="any" placeholder="Waiting for weather data" required>
             </div>
 
             <div class="input-group">
                 <label for="humidity" data-i18n="humidity">Humidity (%)</label>
-                <input type="number" id="humidity" name="humidity" step="any"
-                data-i18n-placeholder="waitingWeatherData"
-                placeholder="Waiting for weather data"  required>
+                <input type="number" id="humidity" name="humidity"
+                       min="0" max="100" step="any"
+                       placeholder="Waiting for weather data" required>
             </div>
 
             <div class="input-group">
                 <label for="rainfall" data-i18n="rainfall">Rainfall (mm)</label>
-                <input type="number" id="rainfall" name="rainfall" step="any"
-                data-i18n-placeholder="waitingWeatherData"
-                placeholder="Waiting for weather data"  required>
+                <input type="number" id="rainfall" name="rainfall"
+                       min="0" step="any"
+                       placeholder="Waiting for weather data" required>
             </div>
-
         </div>
 
+        <!-- FARM DETAILS -->
         <div class="section-title" data-i18n="farmDetails">
-            
             Farm Details
         </div>
-<div class="input-grid"></div>
-        
 
+        <div class="input-grid">
             <div class="input-group">
                 <label for="soil_type" data-i18n="soilType">Soil Type</label>
-
                 <select id="soil_type" name="soil_type" required>
-                    <option value="" data-i18n="selectSoilType">Select Soil Type</option>
+                    <option value="" data-option-key="selectSoilType" data-i18n="selectSoilType">Select Soil Type</option>
                     <option value="Alluvial" data-option-key="alluvial" data-i18n="alluvial">Alluvial</option>
                     <option value="Black" data-option-key="black" data-i18n="black">Black</option>
                     <option value="Laterite" data-option-key="laterite" data-i18n="laterite">Laterite</option>
@@ -648,36 +762,31 @@ input[readonly] {
             <div class="input-group">
                 <label for="season" data-i18n="season">Season</label>
                 <input type="text" id="season" name="season"
-                data-i18n-placeholder="automaticallyDetected"
-                placeholder="Automatically detected" readonly required>
+                       placeholder="Automatically detected" readonly required>
             </div>
 
             <div class="input-group">
                 <label for="district" data-i18n="district">District</label>
                 <input type="text" id="district" name="district"
-                data-i18n-placeholder="waitingGPS"
-                placeholder="Waiting for GPS" readonly required>
+                       placeholder="Waiting for GPS" readonly required>
             </div>
 
             <div class="input-group">
                 <label for="region" data-i18n="region">Region</label>
                 <input type="text" id="region" name="region"
-                data-i18n-placeholder="waitingGPS"
-                placeholder="Waiting for GPS" readonly required>
+                       placeholder="Waiting for GPS" readonly required>
             </div>
-
         </div>
 
         <button type="submit" class="submit-btn"
                 data-i18n="getRecommendations">
             Get Crop Recommendations →
         </button>
-
     </form>
 </div>
 
+<!-- RESULTS -->
 <div class="results-container" id="resultsSection">
-
     <div class="results-heading">
         <h2 data-i18n="topThreeCrops">Top 3 Recommended Crops</h2>
         <p data-i18n="resultsDescription">
@@ -688,7 +797,6 @@ input[readonly] {
     <div class="crop-results" id="cropResults"></div>
 
     <div class="result-buttons">
-
         <button class="edit-btn" type="button"
                 onclick="editDetails()" data-i18n="editDetails">
             ← Back to Details
@@ -699,91 +807,97 @@ input[readonly] {
                 data-i18n="anotherRecommendation">
             Get Another Recommendation
         </button>
-
     </div>
+</div>
+
+<!-- CHATBOT LABEL + ROBOT -->
+<div class="chatbot-widget">
+
+    <button class="chatbot-label"
+            type="button"
+            id="chatbotLabel">
+        Ask Green Guide AI
+    </button>
+
+    <button class="chatbot-launcher"
+            id="chatbotLauncher"
+            type="button"
+            aria-label="Open Green Guide AI Assistant"
+            title="Open Green Guide AI">
+
+        <img src="green%20guide-Chatbot/green-guide-robot.png"
+             alt="Green Guide AI Robot">
+    </button>
 
 </div>
 
+<!-- CHATBOT WINDOW -->
+<div class="chatbot-panel" id="chatbotPanel">
+
+    <button class="chatbot-close"
+            type="button"
+            id="chatbotClose"
+            aria-label="Close chatbot">
+        ×
+    </button>
+
+    <iframe
+        id="chatbotFrame"
+        title="Green Guide AI Assistant"
+        data-src="green%20guide-Chatbot/index.html"
+        src="about:blank">
+    </iframe>
+
+</div>
+
+<!-- JAVASCRIPT FILES -->
 <script src="language.js"></script>
 <script src="cropDetails_39_crops.js"></script>
 
 <script>
+/* ==================================
+   CHATBOT OPEN / CLOSE
+================================== */
 
-// Translation helper
+const chatbotLauncher = document.getElementById("chatbotLauncher");
+const chatbotLabel = document.getElementById("chatbotLabel");
+const chatbotPanel = document.getElementById("chatbotPanel");
+const chatbotFrame = document.getElementById("chatbotFrame");
+const chatbotClose = document.getElementById("chatbotClose");
+
+function openGreenGuideChatbot() {
+    chatbotPanel.classList.add("active");
+
+    if (!chatbotFrame.dataset.loaded) {
+        chatbotFrame.src = chatbotFrame.dataset.src;
+        chatbotFrame.dataset.loaded = "true";
+    }
+}
+
+chatbotLauncher.addEventListener("click", openGreenGuideChatbot);
+chatbotLabel.addEventListener("click", openGreenGuideChatbot);
+
+chatbotClose.addEventListener("click", function() {
+    chatbotPanel.classList.remove("active");
+});
+
+/* ==================================
+   TRANSLATION HELPER
+================================== */
+
 function translate(key) {
     return typeof t === "function" ? t(key) : key;
 }
 
-function renderCropResults(recommendations) {
-
-    const cropResults = document.getElementById("cropResults");
-    cropResults.innerHTML = "";
-
-    recommendations.forEach(function(item, index) {
-
-        const rawCropName = String(item.crop || "").trim();
-
-        // Match model crop name with crop details
-        const matchedName = Object.keys(cropDetails).find(
-            name => name.toLowerCase() === rawCropName.toLowerCase()
-        ) || rawCropName;
-
-        const cropInfoData = cropDetails[matchedName];
-
-        // Display crop name in selected language
-        const displayName = getLanguage() === "kn" && cropInfoData
-            ? cropInfoData.kannadaName
-            : matchedName;
-
-        const card = document.createElement("div");
-        card.className = "crop-card";
-
-        const number = document.createElement("div");
-        number.className = "crop-number";
-        number.textContent = String(index + 1).padStart(2, "0");
-
-        const info = document.createElement("div");
-        info.className = "crop-info";
-
-        const heading = document.createElement("h3");
-        heading.textContent = displayName;
-
-        const confidence = document.createElement("p");
-        confidence.textContent = getLanguage() === "kn"
-            ? `ಮಾದರಿ ವಿಶ್ವಾಸ: ${Number(item.confidence).toFixed(2)}%`
-            : `Model confidence: ${Number(item.confidence).toFixed(2)}%`;
-
-        const tag = document.createElement("span");
-        tag.className = "crop-tag";
-        tag.textContent = index === 0
-            ? translate("bestMatch")
-            : translate("alternative");
-
-        const detailsButton = document.createElement("button");
-        detailsButton.className = "view-details-btn";
-        detailsButton.textContent = getLanguage() === "kn"
-            ? "ವಿವರಗಳನ್ನು ನೋಡಿ"
-            : "View Details";
-
-        detailsButton.addEventListener("click", function() {
-            window.location.href =
-                "crop-details.html?crop=" + encodeURIComponent(matchedName);
-        });
-
-        info.appendChild(heading);
-        info.appendChild(confidence);
-        info.appendChild(tag);
-        info.appendChild(detailsButton);
-
-        card.appendChild(number);
-        card.appendChild(info);
-
-        cropResults.appendChild(card);
-    });
+function getSelectedLanguage() {
+    return typeof getLanguage === "function"
+        ? getLanguage()
+        : (localStorage.getItem("selectedLanguage") || "en");
 }
 
-
-// DISTRICT AND REGION MAPPING
+/* ==================================
+   DISTRICT AND REGION MAPPING
+================================== */
 
 const districtRegions = {
     "Bagalkote": "North Karnataka",
@@ -860,6 +974,16 @@ const regionKannada = {
     "Coastal Karnataka": "ಕರಾವಳಿ ಕರ್ನಾಟಕ"
 };
 
+const seasonKannada = {
+    "Kharif": "ಮುಂಗಾರು",
+    "Rabi": "ಹಿಂಗಾರು",
+    "Zaid": "ಬೇಸಿಗೆ"
+};
+
+/* ==================================
+   SEASON DETECTION
+================================== */
+
 function getCurrentSeason() {
     const month = new Date().getMonth() + 1;
 
@@ -869,43 +993,54 @@ function getCurrentSeason() {
     return "Rabi";
 }
 
-const seasonKannada = {
-    "Kharif": "ಮುಂಗಾರು",
-    "Rabi": "ಹಿಂಗಾರು",
-    "Zaid": "ಬೇಸಿಗೆ"
-};
+/* ==================================
+   DISPLAY DETECTED INFORMATION
+================================== */
 
-// Translate detected district, region and season for display.
-// Keep the original English values for the future ML model.
-// Keep original English values for the ML model
 function updateDetectedTranslations() {
+    const lang = getSelectedLanguage();
 
-    const lang = getLanguage();
+    const district =
+        document.getElementById("district").dataset.english || "";
 
-    const district = document.getElementById("district").dataset.english || "";
-    const region = document.getElementById("region").dataset.english || "";
-    const season = document.getElementById("season").dataset.english || "";
+    const region =
+        document.getElementById("region").dataset.english || "";
 
-    // Display translated values
+    const season =
+        document.getElementById("season").dataset.english || "";
+
     document.getElementById("district").value =
-        lang === "kn" ? (districtKannada[district] || district) : district;
+        district
+            ? (lang === "kn" ? districtKannada[district] : district)
+            : "";
 
     document.getElementById("region").value =
-        lang === "kn" ? (regionKannada[region] || region) : region;
+        region
+            ? (lang === "kn" ? regionKannada[region] : region)
+            : "";
 
     document.getElementById("season").value =
-        lang === "kn" ? (seasonKannada[season] || season) : season;
+        season
+            ? (lang === "kn" ? seasonKannada[season] : season)
+            : "";
 
     document.getElementById("detectedDistrict").textContent =
-        district ? (lang === "kn" ? districtKannada[district] : district) : translate("notDetected");
+        district
+            ? (lang === "kn" ? districtKannada[district] : district)
+            : translate("notDetected");
 
     document.getElementById("detectedRegion").textContent =
-        region ? (lang === "kn" ? regionKannada[region] : region) : translate("notDetected");
+        region
+            ? (lang === "kn" ? regionKannada[region] : region)
+            : translate("notDetected");
 }
+
+/* ==================================
+   WEATHER DATA
+================================== */
 
 async function fetchWeather(lat, lon) {
     try {
-        // Get current temperature and humidity
         const forecastUrl =
             `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&timezone=auto`;
 
@@ -920,7 +1055,7 @@ async function fetchWeather(lat, lon) {
         const temperature = weather.current.temperature_2m;
         const humidity = weather.current.relative_humidity_2m;
 
-        // Determine the beginning of the current season
+        // Calculate rainfall from the beginning of the current season.
         const now = new Date();
         const month = now.getMonth() + 1;
         const year = now.getFullYear();
@@ -937,14 +1072,17 @@ async function fetchWeather(lat, lon) {
             startDate = `${year - 1}-11-01`;
         }
 
-        // Open-Meteo archive has a data delay, so use 5 days ago
+        // Archive data may have a short delay.
         const end = new Date();
         end.setDate(end.getDate() - 5);
 
         const endDate =
             `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, "0")}-${String(end.getDate()).padStart(2, "0")}`;
 
-        // Get rainfall from the start of the season
+        if (endDate < startDate) {
+            throw new Error("Seasonal rainfall data is not available yet.");
+        }
+
         const rainfallUrl =
             `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${startDate}&end_date=${endDate}&daily=precipitation_sum&timezone=Asia%2FKolkata`;
 
@@ -956,26 +1094,26 @@ async function fetchWeather(lat, lon) {
 
         const rainfallData = await rainfallResponse.json();
 
-        const rainfall = rainfallData.daily.precipitation_sum.reduce(
-            (total, value) => total + (value || 0), 0
-        );
+        const rainfall = (
+            rainfallData.daily.precipitation_sum || []
+        ).reduce((total, value) => total + (value || 0), 0);
 
         document.getElementById("temperature").value = temperature;
         document.getElementById("humidity").value = humidity;
         document.getElementById("rainfall").value = rainfall.toFixed(2);
 
-        console.log("Weather data:", {
-            temperature,
-            humidity,
-            rainfall
-        });
+        return true;
 
     } catch (error) {
         console.error("Weather error:", error);
-        alert("Unable to retrieve weather data. Please try again.");
+        return false;
     }
 }
-// GPS DETECTION
+
+/* ==================================
+   GPS DETECTION
+================================== */
+
 async function detectLocation() {
     const status = document.getElementById("gpsStatus");
     const button = document.getElementById("detectBtn");
@@ -989,13 +1127,15 @@ async function detectLocation() {
     status.textContent = translate("detectingLocation");
 
     navigator.geolocation.getCurrentPosition(
-
         async function(position) {
             const lat = position.coords.latitude;
             const lon = position.coords.longitude;
 
-            document.getElementById("latitude").textContent = lat.toFixed(6);
-            document.getElementById("longitude").textContent = lon.toFixed(6);
+            document.getElementById("latitude").textContent =
+                lat.toFixed(6);
+
+            document.getElementById("longitude").textContent =
+                lon.toFixed(6);
 
             try {
                 const response = await fetch(
@@ -1021,7 +1161,9 @@ async function detectLocation() {
                 }
 
                 const matchedDistrict = Object.keys(districtRegions)
-                    .find(d => d.toLowerCase() === district.toLowerCase());
+                    .find(d =>
+                        d.toLowerCase() === district.toLowerCase()
+                    );
 
                 if (!matchedDistrict) {
                     throw new Error("district");
@@ -1030,19 +1172,23 @@ async function detectLocation() {
                 const region = districtRegions[matchedDistrict];
                 const season = getCurrentSeason();
 
-               // Store original English values
-document.getElementById("district").dataset.english = matchedDistrict;
-document.getElementById("region").dataset.english = region;
-document.getElementById("season").dataset.english = season;
+                document.getElementById("district").dataset.english =
+                    matchedDistrict;
 
-// Display values in the selected language
-// Display values in the selected language
-updateDetectedTranslations();
+                document.getElementById("region").dataset.english =
+                    region;
 
-// Fetch weather data using GPS coordinates
-await fetchWeather(lat, lon);
+                document.getElementById("season").dataset.english =
+                    season;
 
-status.textContent = translate("locationSuccess");
+                updateDetectedTranslations();
+
+                const weatherSuccess = await fetchWeather(lat, lon);
+
+                status.textContent = weatherSuccess
+                    ? translate("locationSuccess")
+                    : translate("locationSuccess") +
+                      " Weather data could not be retrieved.";
 
             } catch (error) {
                 const errorKeys = {
@@ -1051,7 +1197,9 @@ status.textContent = translate("locationSuccess");
                     district: "districtNotFound"
                 };
 
-                status.textContent = translate(errorKeys[error.message] || "somethingWentWrong");
+                status.textContent =
+                    translate(errorKeys[error.message] ||
+                    "somethingWentWrong");
 
             } finally {
                 button.disabled = false;
@@ -1065,7 +1213,10 @@ status.textContent = translate("locationSuccess");
                 3: "locationTimeout"
             };
 
-            status.textContent = translate(messages[error.code] || "somethingWentWrong");
+            status.textContent =
+                translate(messages[error.code] ||
+                "somethingWentWrong");
+
             button.disabled = false;
         },
 
@@ -1077,38 +1228,83 @@ status.textContent = translate("locationSuccess");
     );
 }
 
-// FORM SUBMISSION
+/* ==================================
+   CROP RESULTS
+================================== */
 
-document.getElementById("farmForm").addEventListener(
-    "submit",
-    function(event) {
-        event.preventDefault();
+function renderCropResults(recommendations) {
+    const cropResults = document.getElementById("cropResults");
+    cropResults.innerHTML = "";
 
-        const requiredFields = [
-            "n", "p", "k", "ph",
-            "temperature", "humidity", "rainfall",
-            "soil_type", "season", "district", "region"
-        ];
+    recommendations.slice(0, 3).forEach(function(item, index) {
+        const rawCropName = String(item.crop || "").trim();
 
-        const missing = requiredFields.filter(id =>
-            document.getElementById(id).value === ""
-        );
+        const matchedName = Object.keys(cropDetails).find(
+            name => name.toLowerCase() === rawCropName.toLowerCase()
+        ) || rawCropName;
 
-        if (missing.length > 0) {
-            alert(translate("parametersUnavailable"));
-            return;
-        }
+        const cropInfoData = cropDetails[matchedName];
 
-        getRecommendations();
-    }
-);
+        const displayName =
+            getSelectedLanguage() === "kn" && cropInfoData
+                ? cropInfoData.kannadaName
+                : matchedName;
 
-// SAMPLE RESULTS FOR FRONTEND TESTING
+        const card = document.createElement("div");
+        card.className = "crop-card";
 
+        const number = document.createElement("div");
+        number.className = "crop-number";
+        number.textContent = String(index + 1).padStart(2, "0");
 
+        const info = document.createElement("div");
+        info.className = "crop-info";
+
+        const heading = document.createElement("h3");
+        heading.textContent = displayName;
+
+        const confidence = document.createElement("p");
+        confidence.textContent =
+            getSelectedLanguage() === "kn"
+                ? `ಮಾದರಿ ವಿಶ್ವಾಸ: ${Number(item.confidence).toFixed(2)}%`
+                : `Model confidence: ${Number(item.confidence).toFixed(2)}%`;
+
+        const tag = document.createElement("span");
+        tag.className = "crop-tag";
+        tag.textContent = index === 0
+            ? translate("bestMatch")
+            : translate("alternative");
+
+        const detailsButton = document.createElement("button");
+        detailsButton.className = "view-details-btn";
+        detailsButton.textContent =
+            getSelectedLanguage() === "kn"
+                ? "ವಿವರಗಳನ್ನು ನೋಡಿ"
+                : "View Details";
+
+        detailsButton.addEventListener("click", function() {
+            window.location.href =
+                "crop-details.html?crop=" +
+                encodeURIComponent(matchedName);
+        });
+
+        info.appendChild(heading);
+        info.appendChild(confidence);
+        info.appendChild(tag);
+        info.appendChild(detailsButton);
+
+        card.appendChild(number);
+        card.appendChild(info);
+
+        cropResults.appendChild(card);
+    });
+}
+
+/* ==================================
+   GET RECOMMENDATIONS
+================================== */
 
 async function getRecommendations() {
-
     const fields = [
         "n", "p", "k",
         "temperature", "humidity", "ph", "rainfall",
@@ -1117,9 +1313,7 @@ async function getRecommendations() {
 
     const data = {};
 
-    // 1. Collect and validate all input values
     for (const field of fields) {
-
         const element = document.getElementById(field);
 
         if (!element || element.value.trim() === "") {
@@ -1127,12 +1321,17 @@ async function getRecommendations() {
             return;
         }
 
-        data[field] = element.dataset.english || element.value.trim();
+        data[field] =
+            element.dataset.english || element.value.trim();
     }
 
-    // 2. Send input data to Flask backend
-    console.log("DATA SENT TO BACKEND:", data);
+    const submitButton = document.querySelector(".submit-btn");
+
     try {
+        submitButton.disabled = true;
+        submitButton.textContent = "Generating...";
+
+        console.log("DATA SENT TO BACKEND:", data);
 
         const response = await fetch(
             "http://127.0.0.1:5000/predict",
@@ -1147,14 +1346,10 @@ async function getRecommendations() {
 
         const result = await response.json();
 
-        // 3. Handle backend errors
         if (!response.ok) {
-            throw new Error(
-                result.error || "Prediction failed."
-            );
+            throw new Error(result.error || "Prediction failed.");
         }
 
-        // 4. Display actual ML model recommendations
         if (!result.recommendations ||
             result.recommendations.length === 0) {
             throw new Error("No crop recommendations received.");
@@ -1162,7 +1357,6 @@ async function getRecommendations() {
 
         renderCropResults(result.recommendations);
 
-        // 5. Show results section
         const resultsSection =
             document.getElementById("resultsSection");
 
@@ -1174,15 +1368,35 @@ async function getRecommendations() {
         });
 
     } catch (error) {
-
         console.error("Prediction error:", error);
 
         alert(
             error.message ||
             "Unable to get crop recommendations."
         );
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent =
+            translate("getRecommendations");
     }
 }
+
+/* ==================================
+   FORM SUBMISSION
+================================== */
+
+document.getElementById("farmForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+        getRecommendations();
+    }
+);
+
+/* ==================================
+   EDIT DETAILS
+================================== */
 
 function editDetails() {
     document.getElementById("resultsSection").style.display = "none";
@@ -1193,12 +1407,26 @@ function editDetails() {
     });
 }
 
-// Apply the selected language after the shared language.js loads.
+/* ==================================
+   LANGUAGE INITIALIZATION
+================================== */
+
 document.addEventListener("DOMContentLoaded", function() {
-    applyLanguage();
+    if (typeof applyLanguage === "function") {
+        applyLanguage();
+    }
+
     updateDetectedTranslations();
 });
 
+const originalApplyLanguage = window.applyLanguage;
+
+if (typeof originalApplyLanguage === "function") {
+    window.applyLanguage = function() {
+        originalApplyLanguage();
+        updateDetectedTranslations();
+    };
+}
 </script>
 
 </body>

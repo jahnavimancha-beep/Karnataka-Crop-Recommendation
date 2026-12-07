@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Guide AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-logo">GG</div>
+            <div>
+                <h2>Green Guide</h2>
+                <p data-i18n="brandSubtitle">Smart Farming Assistant</p>
+            </div>
+        </div>
+
+        <div class="language-buttons">
+            <button id="englishBtn" class="language-btn active">English</button>
+            <button id="kannadaBtn" class="language-btn">ಕನ್ನಡ</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="assistant-layout">
+
+            <!-- LEFT ROBOT SECTION -->
+            <section class="robot-panel">
+
+                <div class="robot-heading">
+                    <span class="small-label" data-i18n="robotLabel">
+                        YOUR FARMING COMPANION
+                    </span>
+
+                    <h1>
+                        <span data-i18n="mainTitle">Green Guide</span>
+                        <span class="green-text">AI</span>
+                    </h1>
+
+                    <p data-i18n="mainDescription">
+                        Your smart companion for better farming decisions.
+                    </p>
+                </div>
+
+                <div class="robot-stage">
+
+                    <div class="robot-decoration decoration-one"></div>
+                    <div class="robot-decoration decoration-two"></div>
+
+                    <div class="robot-speech" id="robotSpeech">
+                        <button class="speech-close" id="robotClose"
+                                aria-label="Close greeting">×</button>
+
+                        <p class="speech-title" id="robotGreeting">
+                            Hello, Farmer!
+                        </p>
+
+                        <p id="robotMessage">
+                            I'm here to help you grow smarter and harvest better.
+                        </p>
+
+                        <button class="robot-start-btn" id="robotStart">
+                            Let's Chat!
+                        </button>
+                    </div>
+
+                    <div class="robot-image-wrap">
+                        <img
+                            src="green-guide-robot.png"
+                            alt="Green Guide friendly farming robot"
+                            class="green-guide-robot"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="robot-footer">
+                    <span class="status-dot"></span>
+                    <span data-i18n="robotStatus">
+                        Ready to help you
+                    </span>
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT CHAT SECTION -->
+            <section class="chat-column">
+
+                <div class="chat-card">
+
+                    <!-- CHAT HEADER -->
+                    <div class="chat-header">
+
+                        <div class="chat-heading">
+                            <div class="chat-avatar">GG</div>
+
+                            <div>
+                                <h2 data-i18n="chatTitle">Ask Green Guide</h2>
+                                <p>
+                                    <span class="online-dot"></span>
+                                    <span data-i18n="onlineStatus">Online assistant</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="header-actions">
+
+                            <button class="header-action-btn"
+                                    id="historyToggle"
+                                    title="Recent conversations">
+                                <span class="action-symbol">☷</span>
+                                <span data-i18n="history">History</span>
+                            </button>
+
+                            <button class="header-action-btn new-chat-btn"
+                                    id="newChatBtn"
+                                    title="Start a new chat">
+                                <span class="action-symbol">＋</span>
+                                <span data-i18n="newChat">New Chat</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- HISTORY PANEL -->
+                    <aside class="history-panel" id="historyPanel">
+
+                        <div class="history-heading">
+                            <div>
+                                <h3 data-i18n="recentTitle">Recent Conversations</h3>
+                                <p data-i18n="historyDescription">
+                                    Your saved chats on this device
+                                </p>
+                            </div>
+
+                            <button class="history-close"
+                                    id="historyClose"
+                                    aria-label="Close history">×</button>
+                        </div>
+
+                        <div class="history-list" id="historyList">
+                            <!-- Conversation history appears here -->
+                        </div>
+
+                        <button class="clear-history-btn" id="clearHistoryBtn"
+                                data-i18n="clearHistory">
+                            Clear All History
+                        </button>
+
+                        <p class="history-note" data-i18n="historyNote">
+                            History is saved in this browser on this device.
+                        </p>
+
+                    </aside>
+
+
+                    <!-- CHAT BODY -->
+                    <div class="chat-area" id="chatArea">
+
+                        <div class="messages" id="messages">
+                            <!-- Messages appear here -->
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUGGESTIONS -->
+                    <div class="suggestion-section" id="suggestionSection">
+
+                        <div class="suggestion-heading">
+                            <h3 data-i18n="suggestTitle">
+                                Suggested Questions to Explore
+                            </h3>
+
+                            <p data-i18n="suggestDescription">
+                                These are just a few ideas to get started.
+                            </p>
+                        </div>
+
+                        <div class="suggestion-grid">
+
+                            <button class="suggestion"
+                                    data-question="How do I cultivate rice?">
+                                <span class="suggestion-number">01</span>
+                                <span data-i18n="suggestion1">
+                                    How do I cultivate rice?
+                                </span>
+                            </button>
+
+                            <button class="suggestion"
+                                    data-question="What is the cultivation cost of maize per acre?">
+                                <span class="suggestion-number">02</span>
+                                <span data-i18n="suggestion2">
+                                    What is the cultivation cost of maize per acre?
+                                </span>
+                            </button>
+
+                            <button class="suggestion"
+                                    data-question="Which soil is suitable for groundnut?">
+                                <span class="suggestion-number">03</span>
+                                <span data-i18n="suggestion3">
+                                    Which soil is suitable for groundnut?
+                                </span>
+                            </button>
+
+                            <button class="suggestion"
+                                    data-question="How can I improve crop yield?">
+                                <span class="suggestion-number">04</span>
+                                <span data-i18n="suggestion4">
+                                    How can I improve crop yield?
+                                </span>
+                            </button>
+
+                        </div>
+
+                        <p class="suggestion-footer" data-i18n="suggestionFooter">
+                            You can also type any farming question about our 39 supported crops. I'm here to help!
+                        </p>
+
+                    </div>
+
+
+                    <!-- INPUT AREA -->
+                    <div class="input-section">
+
+                        <div class="input-box">
+
+                            <textarea
+                                id="userInput"
+                                rows="1"
+                                placeholder="Ask anything about cultivation, soil, irrigation, crop costs, yield or profit..."
+                                data-i18n-placeholder="inputPlaceholder"
+                            ></textarea>
+
+                            <div class="input-actions">
+
+                                <button class="voice-btn"
+                                        id="voiceButton"
+                                        title="Voice input"
+                                        aria-label="Voice input">
+                                    <svg viewBox="0 0 24 24"
+                                         width="20" height="20"
+                                         fill="none" stroke="currentColor"
+                                         stroke-width="1.8">
+                                        <rect x="9" y="2" width="6" height="12"
+                                              rx="3"></rect>
+                                        <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+                                        <path d="M12 19v3M8 22h8"></path>
+                                    </svg>
+                                </button>
+
+                                <button class="send-btn"
+                                        id="sendButton"
+                                        aria-label="Send message">
+                                    <svg viewBox="0 0 24 24"
+                                         width="21" height="21"
+                                         fill="none" stroke="currentColor"
+                                         stroke-width="2"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+                                        <path d="M22 2 11 13"></path>
+                                        <path d="m22 2-7 20-4-9-9-4Z"></path>
+                                    </svg>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <p class="input-note" data-i18n="inputNote">
+                            Green Guide provides farming information for its 39 supported crops.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
