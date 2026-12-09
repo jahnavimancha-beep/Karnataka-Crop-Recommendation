@@ -502,39 +502,57 @@ function hideTypingIndicator() {
    Do not change the crop recommendation model.
 */
 
+
+/* ==========================================
+   CHATBOT BACKEND RESPONSE FUNCTION
+========================================== */
+
+
 async function getBotResponse(question) {
 
-    const text = question.toLowerCase();
+    const chat = getActiveConversation();
 
-    if (
-        text.includes("rice") ||
-        text.includes("ಭತ್ತ")
-    ) {
-        return t("riceAnswer") + "\n\n" + t("demoNotice");
+    // Get previous messages, excluding the current question.
+    const history = chat
+        ? chat.messages.slice(0, -1).slice(-6).map(message => ({
+            role: message.role,
+            content: message.text
+        }))
+        : [];
+
+    const response = await fetch(
+        "http://127.0.0.1:5000/chat",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: question,
+                history: history
+            })
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Chatbot backend request failed.");
     }
 
-    if (
-        text.includes("maize") ||
-        text.includes("ಮೆಕ್ಕೆಜೋಳ")
-    ) {
-        return t("maizeAnswer") + "\n\n" + t("demoNotice");
+    const data = await response.json();
+
+    if (!data.success) {
+        return data.answer || "Sorry, I could not process your question.";
     }
 
-    if (
-        text.includes("groundnut") ||
-        text.includes("ಶೇಂಗಾ")
-    ) {
-        return t("groundnutAnswer") + "\n\n" + t("demoNotice");
+    let answer = data.answer || "I could not find an answer.";
+
+    if (data.sources && data.sources.length > 0) {
+        answer += "\n\nSources: " + data.sources.join(", ");
     }
 
-    if (
-        text.includes("yield") ||
-        text.includes("ಇಳುವರಿ")
-    ) {
-        return t("yieldAnswer") + "\n\n" + t("demoNotice");
-    }
-
-    return t("fallbackAnswer");
+    return answer;
 }
 
 

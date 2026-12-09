@@ -2,10 +2,15 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from prediction import predict_crops
+from chatbot_service import get_chatbot_response
 
 app = Flask(__name__)
+
 CORS(app, resources={
     r"/predict": {
+        "origins": "http://127.0.0.1:5500"
+    },
+    r"/chat": {
         "origins": "http://127.0.0.1:5500"
     }
 })
@@ -81,6 +86,43 @@ def predict():
 
         return jsonify({
             "error": "An internal error occurred while generating recommendations."
+        }), 500
+
+
+@app.route("/chat", methods=["POST"])
+def chat():
+
+    try:
+        data = request.get_json()
+
+        if not isinstance(data, dict):
+            return jsonify({
+                "error": "Invalid request. JSON data is required."
+            }), 400
+
+        question = data.get("message", "")
+
+        if not isinstance(question, str) or not question.strip():
+            return jsonify({
+                "error": "Please enter a valid question."
+            }), 400
+
+        # Get previous conversation messages
+        history = data.get("history", [])
+
+        if not isinstance(history, list):
+            history = []
+
+        # Generate chatbot response using question and history
+        response = get_chatbot_response(question, history)
+
+        return jsonify(response), 200
+
+    except Exception:
+        app.logger.exception("Chatbot failed")
+
+        return jsonify({
+            "error": "An internal error occurred while processing your question."
         }), 500
 
 
