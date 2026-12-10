@@ -349,17 +349,40 @@ def get_chatbot_response(question, history=None):
 
     # Identify the crop.
     crop_keywords = {
-        "paddy": ["paddy", "rice"],
-        "soybean": ["soybean", "soya"],
-        "maize": ["maize", "corn"],
-        "ragi": ["ragi", "finger millet"],
-        "groundnut": ["groundnut", "peanut"]
-    }
+    "baby corn": ["baby corn"],
+    "barnyard millet": ["barnyard millet"],
+    "black gram": ["black gram"],
+    "chickpea": ["chickpea", "bengal gram"],
+    "cotton": ["cotton"],
+    "cowpea": ["cowpea"],
+    "foxtail millet": ["foxtail millet"],
+    "grain amaranth": ["grain amaranth"],
+    "green gram": ["green gram", "moong", "mung"],
+    "groundnut": ["groundnut", "peanut"],
+    "haraka": ["haraka"],
+    "horse gram": ["horse gram"],
+    "jowar": ["jowar", "sorghum"],
+    "kodo millet": ["kodo millet"],
+    "little millet": ["little millet"],
+    "maize": ["maize", "corn"],
+    "niger seed": ["niger seed"],
+    "paddy": ["paddy", "rice"],
+    "pearl millet": ["pearl millet", "bajra"],
+    "pigeon pea": ["pigeon pea", "red gram", "tur"],
+    "popcorn": ["popcorn"],
+    "proso millet": ["proso millet"],
+    "ragi": ["ragi", "finger millet"],
+    "safflower": ["safflower"],
+    "sesame": ["sesame", "til"],
+    "soybean": ["soybean", "soya"],
+    "sugarcane": ["sugarcane"],
+    "sunflower": ["sunflower"],
+    "virginia tobacco": ["virginia tobacco", "tobacco"]
+}
 
     selected_crop = None
     unsupported_crops = [
-    "wheat", "pearl millet", "bajra",
-    "barley", "sorghum", "jowar"
+    "wheat", "barley"
 ]
 
     for crop in unsupported_crops:
@@ -429,10 +452,12 @@ def get_chatbot_response(question, history=None):
     search_documents = KNOWLEDGE_DOCUMENTS
 
     if selected_crop:
+        crop_file_name = selected_crop.lower().replace(" ", "_")
+
         search_documents = [
             doc for doc in KNOWLEDGE_DOCUMENTS
-            if selected_crop.lower() in Path(doc["source"]).stem.lower()
-        ]
+            if crop_file_name in Path(doc["source"]).stem.lower()
+    ]
 
         # Never search other crops if the selected crop
         # does not have a matching knowledge-base document.
@@ -519,8 +544,7 @@ def get_chatbot_response(question, history=None):
             return {
                 "success": True,
                 "answer": (
-                    "For which crop do you need this information? "
-                    "Please specify paddy, soybean, maize, ragi or groundnut."
+                    "Please ask about any crop with an available cultivation guide."
                 ),
                 "sources": []
             }
