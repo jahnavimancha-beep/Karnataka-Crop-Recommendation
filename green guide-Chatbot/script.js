@@ -879,8 +879,13 @@ document.getElementById("robotStart").addEventListener("click", () => {
    VOICE INPUT
 ========================================== */
 
-const voiceButton =
-    document.getElementById("voiceButton");
+
+/* ==========================================
+   VOICE INPUT
+========================================== */
+
+const voiceButton = document.getElementById("voiceButton");
+const userInput = document.getElementById("userInput");
 
 const SpeechRecognition =
     window.SpeechRecognition ||
@@ -893,12 +898,15 @@ if (SpeechRecognition) {
     recognition.continuous = false;
     recognition.interimResults = false;
 
+    let isListening = false;
+
     recognition.onstart = () => {
+
+        isListening = true;
 
         voiceButton.classList.add("listening");
 
-        document.getElementById("userInput").placeholder =
-            t("listening");
+        userInput.placeholder = t("listening");
     };
 
     recognition.onresult = event => {
@@ -906,34 +914,48 @@ if (SpeechRecognition) {
         const spokenText =
             event.results[0][0].transcript;
 
-        document.getElementById("userInput").value =
-            spokenText;
+        userInput.value = spokenText;
+
+        userInput.dispatchEvent(new Event("input"));
     };
 
     recognition.onerror = event => {
 
-        console.error(
-            "Voice recognition error:",
-            event.error
-        );
+        console.error("Voice recognition error:", event.error);
 
-        alert(t("voiceError"));
+        if (event.error === "not-allowed" ||
+            event.error === "service-not-allowed") {
+
+            alert("Please allow microphone access in your browser.");
+
+        } else if (event.error === "no-speech") {
+
+            alert("No speech detected. Please try speaking again.");
+
+        } else {
+
+            alert(t("voiceError"));
+        }
     };
 
     recognition.onend = () => {
 
+        isListening = false;
+
         voiceButton.classList.remove("listening");
 
-        document.getElementById("userInput").placeholder =
-            t("inputPlaceholder");
+        userInput.placeholder = t("inputPlaceholder");
     };
 
     voiceButton.addEventListener("click", () => {
 
+        if (isListening) {
+            recognition.stop();
+            return;
+        }
+
         recognition.lang =
-            currentLanguage === "kn"
-                ? "kn-IN"
-                : "en-IN";
+            currentLanguage === "kn" ? "kn-IN" : "en-IN";
 
         try {
 
@@ -941,7 +963,7 @@ if (SpeechRecognition) {
 
         } catch (error) {
 
-            console.error(error);
+            console.error("Could not start voice recognition:", error);
         }
     });
 

@@ -205,57 +205,123 @@ def format_rupees(amount):
     return f"₹{amount:,.0f}"
 
 
-def get_budget_response(message):
+def get_budget_response(message, history=None):
 
     question = message.lower()
+    history_text = ""
 
+    if history:
+        for item in history:
+            if isinstance(item, dict):
+                history_text += " " + item.get("content", "")
+
+    search_question = question + " " + history_text.lower()
     budget_keywords = [
-        "budget", "cultivation cost", "farming cost",
-        "cost of cultivation", "profit", "revenue",
-        "expense", "expenses", "afford",
-        "enough", "sufficient", "is it enough",
-        "can i afford",
-        "ಖರ್ಚ", "ವೆಚ್ಚ", "ಲಾಭ", "ಆದಾಯ",
-        "ಬಜೆಟ್", "ಸಾಕಾಗುತ್ತದೆಯೇ"
-    ]
-    if not any(word in question for word in budget_keywords):
+    "budget", "cultivation cost", "farming cost",
+    "cost of cultivation", "profit", "revenue",
+    "expense", "expenses", "afford",
+    "enough", "sufficient", "is it enough",
+    "can i afford",
+    "cost", "how much does",
+    "ಖರ್ಚು ಎಷ್ಟು", "ವೆಚ್ಚ ಎಷ್ಟು",
+    "ಖರ್ಚ", "ವೆಚ್ಚ", "ಲಾಭ", "ಆದಾಯ",
+    "ಬಜೆಟ್", "ಸಾಕಾಗುತ್ತದೆಯೇ"
+]
+    if not any(word in search_question for word in budget_keywords):
         return None
 
     selected_crop = None
 
+    
     crop_aliases = {
-        "rice": "paddy",
-        "pearl millet": "bajra",
-        "finger millet": "ragi",
-        "sorghum": "jowar",
-        "bengal gram": "chickpea",
-        "rajma": "kidney bean",
-        "mung": "green gram",
-        "moong": "green gram",
-        "tur": "pigeon pea",
-        "red gram": "pigeon pea",
-        "areca nut": "arecanut",
-        "ground nut": "groundnut",
-        "black pepper": "black pepper",
-        "ಮೆಕ್ಕೆಜೋಳ": "maize",
-        "ರಾಗಿ": "ragi",
-        "ಭತ್ತ": "paddy",
-        "ಅಕ್ಕಿ": "paddy",
-        "ಸಜ್ಜೆ": "bajra",
-        "ಜೋಳ": "jowar",
-        "ಶೇಂಗಾ": "groundnut",
-        "ಹೆಸರುಕಾಳು": "green gram",
-        "ತೊಗರಿ": "pigeon pea",
-        "ಕಡಲೆ": "chickpea",
-        "ತೆಂಗಿನಕಾಯಿ": "coconut",
-        "ಬಾಳೆ": "banana"
-    }
+    # English aliases
+    "rice": "paddy",
+    "pearl millet": "bajra",
+    "finger millet": "ragi",
+    "sorghum": "jowar",
+    "great millet": "jowar",
+    "bengal gram": "chickpea",
+    "chana": "chickpea",
+    "rajma": "kidney bean",
+    "mung": "green gram",
+    "moong": "green gram",
+    "mung bean": "green gram",
+    "tur": "pigeon pea",
+    "toor": "pigeon pea",
+    "toor dal": "pigeon pea",
+    "arhar": "pigeon pea",
+    "red gram": "pigeon pea",
+    "urad": "black gram",
+    "urad dal": "black gram",
+    "areca nut": "arecanut",
+    "ground nut": "groundnut",
+    "peanut": "groundnut",
+    "corn": "maize",
+    "maize corn": "maize",
+    "chilli pepper": "chilli",
+    "chili": "chilli",
+    "cashew nut": "cashew",
+    "sugar cane": "sugarcane",
+    "musk melon": "muskmelon",
+    "matki": "moth bean",
+    "sapota fruit": "sapota",
+
+    # Kannada crop names
+    "ಅಡಿಕೆ": "arecanut",
+    "ಸಜ್ಜೆ": "bajra",
+    "ಬಾಳೆ": "banana",
+    "ಬಾಳೆಹಣ್ಣು": "banana",
+    "ಉದ್ದು": "black gram",
+    "ಉದ್ದಿನಕಾಳು": "black gram",
+    "ಕರಿಮೆಣಸು": "black pepper",
+    "ಏಲಕ್ಕಿ": "cardamom",
+    "ಗೋಡಂಬಿ": "cashew",
+    "ಕಡಲೆ": "chickpea",
+    "ಕಡಲೆಕಾಳು": "chickpea",
+    "ಮೆಣಸಿನಕಾಯಿ": "chilli",
+    "ತೆಂಗಿನಕಾಯಿ": "coconut",
+    "ಕಾಫಿ": "coffee",
+    "ಹತ್ತಿ": "cotton",
+    "ಶುಂಠಿ": "ginger",
+    "ದ್ರಾಕ್ಷಿ": "grapes",
+    "ಹೆಸರುಕಾಳು": "green gram",
+    "ಹೆಸರು": "green gram",
+    "ಶೇಂಗಾ": "groundnut",
+    "ಕಡಲೆಕಾಯಿ": "groundnut",
+    "ಸೀಬೆಹಣ್ಣು": "guava",
+    "ಹುರುಳಿ": "horse gram",
+    "ಜೋಳ": "jowar",
+    "ರಾಜ್ಮಾ": "kidney bean",
+    "ಮೆಕ್ಕೆಜೋಳ": "maize",
+    "ಮಾವು": "mango",
+    "ಮಟ್ಕಿ": "moth bean",
+    "ಮಡಿಕೆಕಾಳು": "moth bean",
+    "ಖರ್ಬೂಜ": "muskmelon",
+    "ಈರುಳ್ಳಿ": "onion",
+    "ಭತ್ತ": "paddy",
+    "ಅಕ್ಕಿ": "paddy",
+    "ಪಪ್ಪಾಯಿ": "papaya",
+    "ತೊಗರಿ": "pigeon pea",
+    "ತೊಗರಿ ಕಾಳು": "pigeon pea",
+    "ದಾಳಿಂಬೆ": "pomegranate",
+    "ರಾಗಿ": "ragi",
+    "ಸಪೋಟ": "sapota",
+    "ಎಳ್ಳು": "sesame",
+    "ಕಬ್ಬು": "sugarcane",
+    "ಸೂರ್ಯಕಾಂತಿ": "sunflower",
+    "ತಂಬಾಕು": "tobacco",
+    "ಟೊಮೇಟೊ": "tomato",
+    "ಟೊಮ್ಯಾಟೊ": "tomato",
+    "ಅರಿಶಿನ": "turmeric",
+    "ಕಲ್ಲಂಗಡಿ": "watermelon"
+}
 
     crop_names = {crop: crop for crop in CROP_BUDGETS}
     crop_names.update(crop_aliases)
 
     selected_crop = None
 
+# First, check the current question for a crop.
     for name in sorted(crop_names, key=len, reverse=True):
         if any("\u0c80" <= ch <= "\u0cff" for ch in name):
             matched = name in question
@@ -269,6 +335,34 @@ def get_budget_response(message):
             selected_crop = crop_names[name]
             break
 
+# If no crop is mentioned, check conversation history.
+    # If no crop is mentioned, check the most recent history first.
+    if selected_crop is None:
+        for item in reversed(history or []):
+            if not isinstance(item, dict):
+                continue
+
+            content = item.get("content", "")
+
+            if not isinstance(content, str):
+                continue
+
+            content = content.lower()
+
+            for name in sorted(crop_names, key=len, reverse=True):
+                if any("\u0c80" <= ch <= "\u0cff" for ch in name):
+                    matched = name in content
+                else:
+                    matched = re.search(
+                    r"\b" + re.escape(name) + r"\b",
+                    content
+                )
+
+                if matched:
+                    selected_crop = crop_names[name]
+                    break
+            if selected_crop is not None:
+                break
     if selected_crop is None:
               return (
             "I currently have approximate cultivation budget "
@@ -307,12 +401,44 @@ def get_budget_response(message):
     min_profit = data["profit"][0] * acres
     max_profit = data["profit"][1] * acres
     kannada_crop_names = {
-    "ragi": "ರಾಗಿ",
-    "maize": "ಮೆಕ್ಕೆಜೋಳ",
+    "arecanut": "ಅಡಿಕೆ",
+    "bajra": "ಸಜ್ಜೆ",
+    "banana": "ಬಾಳೆಹಣ್ಣು",
+    "black gram": "ಉದ್ದು",
+    "black pepper": "ಕರಿಮೆಣಸು",
+    "cardamom": "ಏಲಕ್ಕಿ",
+    "cashew": "ಗೋಡಂಬಿ",
+    "chickpea": "ಕಡಲೆ",
+    "chilli": "ಮೆಣಸಿನಕಾಯಿ",
+    "coconut": "ತೆಂಗಿನಕಾಯಿ",
+    "coffee": "ಕಾಫಿ",
+    "cotton": "ಹತ್ತಿ",
+    "ginger": "ಶುಂಠಿ",
+    "grapes": "ದ್ರಾಕ್ಷಿ",
+    "green gram": "ಹೆಸರುಕಾಳು",
     "groundnut": "ಶೇಂಗಾ",
+    "guava": "ಸೀಬೆಹಣ್ಣು",
+    "horse gram": "ಹುರುಳಿ",
+    "jowar": "ಜೋಳ",
+    "kidney bean": "ರಾಜ್ಮಾ",
+    "maize": "ಮೆಕ್ಕೆಜೋಳ",
+    "mango": "ಮಾವು",
+    "moth bean": "ಮಟ್ಕಿ",
+    "muskmelon": "ಖರ್ಬೂಜ",
+    "onion": "ಈರುಳ್ಳಿ",
     "paddy": "ಭತ್ತ",
-    "banana": "ಬಾಳೆ",
-    "coconut": "ತೆಂಗಿನಕಾಯಿ"
+    "papaya": "ಪಪ್ಪಾಯಿ",
+    "pigeon pea": "ತೊಗರಿ",
+    "pomegranate": "ದಾಳಿಂಬೆ",
+    "ragi": "ರಾಗಿ",
+    "sapota": "ಸಪೋಟ",
+    "sesame": "ಎಳ್ಳು",
+    "sugarcane": "ಕಬ್ಬು",
+    "sunflower": "ಸೂರ್ಯಕಾಂತಿ",
+    "tobacco": "ತಂಬಾಕು",
+    "tomato": "ಟೊಮೇಟೊ",
+    "turmeric": "ಅರಿಶಿನ",
+    "watermelon": "ಕಲ್ಲಂಗಡಿ"
 }
 
     crop_display = kannada_crop_names.get(selected_crop, selected_crop)
